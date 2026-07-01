@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimsum Family — Dimsum Reiswijzer</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C8321E;--dark-red:#A52714;--cream:#F5F0EB;--dark:#635E5A;--muted:#6B6560;--light-muted:#8A8580;--border:#E8E3DE}
+html,body{background:var(--red);font-family:'Montserrat',sans-serif;color:var(--dark);overflow-x:hidden;font-size:13px}
+.nav{display:none !important}
+.nav-phone-btn{display:none !important}
+.grey-footer{display:none}
+.footer-red{display:none}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;padding:0 40px;height:36px;background:white;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nav-logo{flex-shrink:0;display:flex;align-items:center;position:relative;z-index:101}
+.nav-logo-img{height:80px;width:auto;border-radius:0 0 10px 10px;position:relative;top:20px}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-link{font-size:12px;font-weight:600;color:var(--dark);cursor:pointer;padding:0 14px;transition:all .2s;background:none;border:none;font-family:inherit;height:36px;display:flex;align-items:center}
+.nav-link:hover{background:var(--red);color:white !important}
+.nav-link:hover .arrow{color:white}
+.nav-link .arrow{font-size:10px;margin-left:3px}
+.nav-dropdown-wrap{position:relative;height:36px;display:flex;align-items:center}
+.nav-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:white;border-radius:0;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:28px 30px 20px;min-width:480px;margin-top:0;z-index:200;display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.nav-dropdown-wrap:hover .nav-dropdown{opacity:1;visibility:visible;pointer-events:auto}
+.nav-dropdown-col{flex:1;display:flex;flex-direction:column;align-self:flex-start}
+.nav-dropdown-col h4{font-weight:800;font-size:12px;margin-bottom:6px;color:var(--dark);line-height:1}
+.nav-dropdown-col a{display:block;font-size:11px;color:var(--muted);padding:3px 0;transition:color .2s;font-weight:400}
+.nav-dropdown-col a:hover{color:var(--red);background:none}
+.nav-dropdown-divider{width:1px;background:var(--border);margin:0 28px}
+.nav-cta{background:var(--red);color:white;border:none;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;transition:background .2s}
+.nav-cta:hover{background:var(--dark-red)}
+.nav-cta-wrap{position:relative}
+.nav-phone-btn{position:fixed;top:36px;background:#4A8FD4;color:white;border:none;padding:9px 20px;border-radius:0 0 8px 8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;text-decoration:none;transition:background .2s;z-index:99}
+.nav-phone-btn:hover{background:#3a7bbf}
+.nav-phone-btn svg{width:14px;height:14px;fill:white;flex-shrink:0}
+
+/* QUIZ WRAPPER */
+.quiz-wrapper{min-height:100vh;position:relative}
+
+/* STARTSCHERM */
+.start-screen{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:url('./images/DIMSUMFAMILYBG.png') center/cover no-repeat;background-color:var(--cream)}
+.start-left{position:absolute;left:0;top:0;bottom:0;width:55%;background:var(--red);clip-path:polygon(0 0, 100% 0, 85% 100%, 0 100%);z-index:1}
+.start-deco-circle{position:absolute;width:400px;height:400px;border-radius:50%;border:2px solid rgba(255,255,255,.15);top:50%;left:28%;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.start-deco-circle-2{position:absolute;width:260px;height:260px;border-radius:50%;border:2px solid rgba(255,255,255,.1);top:50%;left:28%;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.start-deco-logo{position:absolute;bottom:-40px;left:5%;width:280px;height:280px;background:url('./images/DIMSUMFAMILYLOGO.png') center/contain no-repeat;opacity:.08;z-index:2;pointer-events:none}
+.start-content-left{position:relative;z-index:3;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:40px}
+.start-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:3px;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.start-label::before{content:'';display:block;width:30px;height:1px;background:rgba(255,255,255,.4)}
+.start-title{font-weight:900;font-size:clamp(32px,4.5vw,56px);color:white;line-height:1.05;margin-bottom:40px;font-family:'Montserrat',sans-serif;text-shadow:1px 1px 6px rgba(0,0,0,.3)}
+.start-title em{font-style:normal;color:var(--red)}
+.start-sub{font-size:13px;color:rgba(255,255,255,.8);line-height:1.8;margin-bottom:40px;max-width:380px}
+.start-btn{background:var(--red);color:white;border:none;padding:16px 36px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:10px}
+.start-btn:hover{background:var(--dark-red);transform:translateX(4px)}
+.start-btn-arrow{font-size:16px;transition:transform .2s}
+.start-btn:hover .start-btn-arrow{transform:translateX(4px)}
+.start-content-right{position:absolute;right:0;top:0;bottom:0;width:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 60px 60px 40px;z-index:3}
+.start-steps{display:flex;flex-direction:column;gap:20px;width:100%;max-width:320px}
+.start-step{display:flex;align-items:center;gap:16px;opacity:.5;transition:opacity .3s}
+.start-step.highlight{opacity:1}
+.start-step-num{width:36px;height:36px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
+.start-step-text{font-size:12px;color:var(--dark);font-weight:600;line-height:1.4}
+.start-divider{width:100%;height:1px;background:var(--border);margin:8px 0}
+.start-trustpilot{display:flex;align-items:center;gap:8px;margin-top:24px}
+.start-tp-stars{display:flex;gap:2px}
+.start-tp-star{background:#00B67A;color:white;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px}
+.start-tp-text{font-size:11px;color:var(--muted);font-weight:600}
+
+/* QUIZ SCHERM */
+.quiz-screen{display:none;min-height:100vh;position:relative}
+.quiz-screen.active{display:flex;flex-direction:column}
+.quiz-bg{position:absolute;inset:0;background:var(--red)}
+.quiz-bg-img{position:absolute;inset:0;background:center/cover no-repeat;opacity:.15}
+.quiz-inner{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100vh;padding:10px 40px 40px}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.quiz-step-label{font-size:11px;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:2px;font-family:'Montserrat',sans-serif}
+.quiz-progress{display:flex;gap:10px;align-items:center}
+.quiz-progress-dot{display:inline-flex;transition:all .3s}
+.quiz-progress-dot svg{width:18px;height:18px;fill:none;stroke:rgba(255,255,255,.3);stroke-width:1.5;transition:all .3s;transform:rotate(45deg)}
+.quiz-progress-dot.done svg{stroke:white;fill:white}
+.quiz-progress-dot.active svg{stroke:white;fill:none}
+.quiz-question-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-start;max-width:900px;margin:0 auto;width:100%;padding-top:4px}
+.quiz-step-num{font-size:clamp(60px,10vw,120px);font-weight:900;color:rgba(255,255,255,.1);line-height:1;margin-bottom:-20px;display:block;font-family:'Montserrat',sans-serif}
+.quiz-category{font-size:12px;font-weight:600;color:rgba(255,255,255,.7);margin-bottom:8px;font-family:'Montserrat',sans-serif}
+.quiz-question{font-weight:900;font-size:clamp(20px,3vw,34px);color:white;line-height:1.2;margin-bottom:40px;text-shadow:1px 1px 4px rgba(0,0,0,.2);font-family:'Montserrat',sans-serif}
+
+/* ANTWOORDEN - tekst stijl */
+.quiz-answers-list{display:flex;flex-direction:column;gap:12px;max-width:680px}
+.quiz-answer-btn{background:rgba(0,0,0,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2.5px solid rgba(255,255,255,.5);color:white;padding:14px 24px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all .2s;text-align:left;border-radius:2px}
+.quiz-answer-btn:hover{background:rgba(255,255,255,.15);border-color:white}
+.quiz-answer-btn.selected{background:white;color:var(--red);border-color:white}
+.quiz-answer-letter{font-weight:900;margin-right:12px;opacity:.7}
+
+/* ANTWOORDEN - foto stijl */
+.quiz-answers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px}
+.quiz-answer-card{cursor:pointer;transition:all .3s;background:white;padding:8px 8px 28px 8px;box-shadow:0 8px 24px rgba(0,0,0,.4);border:none}
+.quiz-answer-card:nth-child(1){transform:rotate(-2deg)}
+.quiz-answer-card:nth-child(2){transform:rotate(1.5deg)}
+.quiz-answer-card:nth-child(3){transform:rotate(-1deg)}
+.quiz-answer-card:nth-child(4){transform:rotate(2deg)}
+.quiz-answer-card:hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.quiz-answer-card.selected{transform:rotate(0deg) translateY(-4px);box-shadow:0 0 0 3px white, 0 12px 32px rgba(0,0,0,.5)}
+.quiz-answer-card:hover{transform:translateY(-4px)}
+.quiz-answer-card.selected{border-color:white;border-width:3px}
+.quiz-answer-card-img{width:100%;height:160px;background:#C4B8A8 center/cover no-repeat;margin-bottom:0}
+.quiz-answer-card-text{font-size:11px;color:var(--dark);font-weight:700;line-height:1.5;text-align:center;font-family:'Montserrat',sans-serif;padding:8px 4px 0}
+
+/* NAVIGATIE */
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:40px;max-width:900px;width:100%}
+.quiz-back{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:white;padding:12px 24px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all .2s;border-radius:2px}
+.quiz-back:hover{border-color:white;background:rgba(255,255,255,.1)}
+.quiz-next{background:white;color:var(--red);border:none;padding:12px 32px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .2s;border-radius:2px;opacity:.4;pointer-events:none}
+.quiz-next.enabled{opacity:1;pointer-events:auto}
+.quiz-next.enabled:hover{background:var(--cream)}
+
+/* FORMULIER SCHERM */
+.form-screen{display:none;min-height:100vh;position:relative}
+.form-screen.active{display:flex;flex-direction:column}
+.form-bg{position:absolute;inset:0;background:var(--red)}
+.form-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px;text-align:center}
+.form-title{font-weight:900;font-size:clamp(22px,3vw,36px);color:white;margin-bottom:12px;font-family:'Montserrat',sans-serif}
+.form-sub{font-size:13px;color:rgba(255,255,255,.85);line-height:1.7;margin-bottom:40px;max-width:480px;font-family:'Montserrat',sans-serif}
+.form-box{background:white;padding:40px;max-width:480px;width:100%;text-align:left}
+.form-group{display:flex;flex-direction:column;margin-bottom:16px}
+.form-group label{font-size:11px;font-weight:700;color:var(--dark);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px;font-family:'Montserrat',sans-serif}
+.form-group input{padding:10px 14px;border:1.5px solid var(--border);font-family:'Montserrat',sans-serif;font-size:12px;color:var(--dark);background:white;outline:none;transition:border-color .2s}
+.form-group input:focus{border-color:var(--red)}
+.form-privacy{font-size:10px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;margin-bottom:20px;line-height:1.5;font-family:'Montserrat',sans-serif}
+.form-privacy input{width:14px;height:14px;margin-top:2px;flex-shrink:0}
+.form-submit{background:var(--red);color:white;border:none;padding:14px 32px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Montserrat',sans-serif;transition:background .2s;width:100%}
+.form-submit:hover{background:var(--dark-red)}
+.form-note{font-size:10px;color:rgba(255,255,255,.7);margin-top:16px;font-family:'Montserrat',sans-serif}
+
+/* GREY FOOTER */
+.grey-footer{background:#E8E3DE;padding:50px 60px;position:relative;overflow:hidden}
+.grey-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px}
+.grey-footer h3{font-weight:800;font-size:13px;margin-bottom:10px;color:var(--dark)}
+.grey-newsletter .label{font-size:11px;color:var(--dark);margin-bottom:6px}
+.grey-newsletter input[type="email"]{width:100%;padding:10px 14px;border:1px solid #ccc;font-family:inherit;font-size:11px;margin-bottom:10px;background:white;outline:none}
+.grey-newsletter label{font-size:10px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;cursor:pointer;line-height:1.5}
+.grey-newsletter input[type="checkbox"]{width:14px;height:14px;margin-top:2px;flex-shrink:0}
+.grey-btn-red{background:var(--red);color:white;border:none;padding:10px 24px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+.grey-btn-red:hover{background:var(--dark-red)}
+.grey-cookies p{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.grey-cookies a{color:var(--red);font-weight:700;font-size:11px;display:block;margin-bottom:4px}
+.grey-social-icons{display:flex;gap:8px;margin-top:4px}
+.grey-icon-link{display:block;width:32px;height:32px;border-radius:6px;overflow:hidden;transition:opacity .2s}
+.grey-icon-link:hover{opacity:.8}
+.grey-icon-img{width:100%;height:100%;object-fit:cover}
+.green-element{position:absolute;bottom:0;right:0;width:200px;height:200px;pointer-events:none}
+.green-element-img{width:100%;height:100%;object-fit:contain;object-position:bottom right}
+
+/* FOOTER */
+.footer-red{background:var(--red);color:white;padding:60px 60px 20px}
+.footer-red-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
+.footer-red h3{font-weight:800;font-size:13px;margin-bottom:14px;color:white}
+.footer-destinations{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 32px}
+.footer-destinations a{display:block;font-size:11px;color:rgba(255,255,255,.8);padding:4px 0;transition:color .2s}
+.footer-destinations a:hover{color:white}
+.footer-certs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.footer-cert{background:white;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;width:60px;height:60px}
+.footer-cert img{max-width:100%;max-height:100%;object-fit:contain}
+.footer-contact p{font-size:11px;color:rgba(255,255,255,.9);line-height:1.7;margin-bottom:4px}
+.footer-contact .email{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:white}
+.footer-phone{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 18px;border:2px solid white;border-radius:30px;color:white;font-size:11px;font-weight:600;cursor:pointer;transition:background .2s}
+.footer-phone:hover{background:rgba(255,255,255,.1)}
+.footer-social-row{display:flex;gap:10px;margin-top:20px}
+.footer-social-circle{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
+.footer-social-circle:hover{background:rgba(255,255,255,.25)}
+.footer-bottom{max-width:1200px;margin:40px auto 0;padding:20px 0;border-top:1px solid rgba(255,255,255,.2);text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
+
+@media(max-width:768px){
+  .nav-right{display:none}
+  .quiz-answers-grid{grid-template-columns:repeat(2,1fr)}
+  .quiz-inner{padding:80px 24px 40px}
+  .start-content{padding:24px}
+  .grey-footer-inner{grid-template-columns:1fr}
+  .grey-footer{padding:40px 24px}
+  .footer-red-inner{grid-template-columns:1fr}
+  .footer-red{padding:40px 24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="index.html"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" class="nav-logo-img"></a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <button class="nav-link">Bestemmingen <span class="arrow">▾</span></button>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown-col"><h4>Azië</h4><a href="cambodja.html">Cambodja</a><a href="china.html">China</a><a href="georgie.html">Georgië</a><a href="india.html">India</a><a href="indonesie.html">Indonesië</a><a href="japan.html">Japan</a><a href="maleisie.html">Maleisië</a></div>
+        <div class="nav-dropdown-col"><a href="srilanka.html" style="margin-top:32px">Sri Lanka</a><a href="taiwan.html">Taiwan</a><a href="thailand.html">Thailand</a><a href="turkije.html">Turkije</a><a href="vietnam.html">Vietnam</a><a href="zuidkorea.html">Zuid-Korea</a></div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col"><h4>Midden-Oosten</h4><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="jordanie.html">Jordanië</a><a href="oman.html">Oman</a></div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap">
+      <button class="nav-link">Inspiratie <span class="arrow">▾</span></button>
+      <div class="nav-dropdown" style="min-width:420px;padding:20px 24px 16px">
+        <div class="nav-dropdown-col">
+          <h4>Inspiratie</h4>
+          <a href="reiswijzer.html">Dimsum Reiswijzer</a>
+          <a href="inspiratie.html#reisblogs">Reisblogs</a><a href="inspiratie.html#schoolvakanties">Schoolvakanties</a><a href="inspiratie.html#ervaringen">Ervaringen van onze reizigers</a><a href="inspiratie.html#inspiratiedagen">Inspiratiedagen en beurzen</a>
+        </div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col">
+          <h4>Leeftijden</h4>
+          <a href="leeftijden.html#4-11">4-11 jaar</a>
+          <a href="leeftijden.html#12plus">12+ jaar</a>
+          <a href="leeftijden.html#alle">Alle leeftijden</a>
+        </div>
+      </div>
+    </div>
+    <button class="nav-link">Over Dimsum <span class="arrow">▾</span></button>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div class="nav-cta-wrap">
+      <button class="nav-cta" onclick="window.location='reisplan.html'">Ons Reisplan</button>
+    </div>
+    <a href="tel:+31302300847" class="nav-phone-btn" id="nav-phone-btn">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      +31 (0)30 – 2300847
+    </a>
+  </div>
+</nav>
+
+<div class="quiz-wrapper">
+
+  <!-- STARTSCHERM -->
+  <div class="start-screen" id="start-screen">
+    <img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" style="position:absolute;top:0;left:24px;height:100px;width:auto;z-index:10;border-radius:0 0 10px 10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))">
+    
+    
+    
+    
+    <a href="javascript:history.back()" style="position:absolute;top:24px;right:28px;z-index:10;color:white;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;opacity:.6;transition:opacity .2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6">Terug naar Dimsum Family</a>
+    <div class="start-content-left">
+      
+      <h1 class="start-title">Welke bestemming<br>past bij<br><em>jullie gezin?</em></h1>
+      <button class="start-btn" onclick="startQuiz()">Ontdek jullie droombestemming!</button>
+    </div>
+  </div>
+
+  <!-- VRAAG 1: Leeftijd kinderen -->
+  <div class="quiz-screen" id="q1">
+    <div class="quiz-bg"><div class="quiz-bg-img" style="background-image:url('./images/JAPANHEROKID.png')"></div></div>
+    <div class="quiz-inner">
+      <div class="quiz-header"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" style="height:100px;width:auto;border-radius:0 0 10px 10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));margin-top:-10px"><div class="quiz-progress">
+          <span class="quiz-progress-dot active"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>
+        </div>
+      </div>
+      <div class="quiz-question-wrap">
+        <span class="quiz-step-num">1</span>
+        <div class="quiz-category">Over jullie gezin</div>
+        <div class="quiz-question">Hoe oud zijn jullie kinderen?</div>
+        <div class="quiz-answers-list">
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q1')"><span class="quiz-answer-letter">A</span>We hebben nog peuters of kleuters (t/m 5 jaar)</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q1')"><span class="quiz-answer-letter">B</span>Basisschoolleeftijd (6 t/m 11 jaar)</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q1')"><span class="quiz-answer-letter">C</span>Tieners aan boord (12+)</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q1')"><span class="quiz-answer-letter">D</span>Een mix van kleine kids tot tieners</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+  <!-- VRAAG 2: Wat hopen jullie kinderen mee naar huis te nemen -->
+  <div class="quiz-screen" id="q2">
+    <div class="quiz-bg"><div class="quiz-bg-img" style="background-image:url('./images/BESTEMMINGINDONESIA.webp')"></div></div>
+    <div class="quiz-inner">
+      <div class="quiz-header"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" style="height:100px;width:auto;border-radius:0 0 10px 10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));margin-top:-10px"><div class="quiz-progress">
+          <span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot active"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>
+        </div>
+      </div>
+      <div class="quiz-question-wrap">
+        <span class="quiz-step-num">2</span>
+        <div class="quiz-category">Over jullie reisdromen</div>
+        <div class="quiz-question">Waar verlangen jullie als gezin het meest naar op reis?</div>
+        <div class="quiz-answers-list">
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q2')"><span class="quiz-answer-letter">A</span>Rust en ontspanning. Gewoon samen opladen</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q2')"><span class="quiz-answer-letter">B</span>Avontuur en natuur. Lekker de wereld in</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q2')"><span class="quiz-answer-letter">C</span>Cultuur en beleving. De wereld laten zien aan onze kinderen</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q2')"><span class="quiz-answer-letter">D</span>Lokale sfeer proeven op ons eigen tempo
+        </div>
+      </div>
+      </div>
+    </div>
+
+  <!-- VRAAG 3: Activiteiten (foto's) -->
+  <div class="quiz-screen" id="q3">
+    <div class="quiz-bg"><div class="quiz-bg-img" style="background-image:url('./images/HEADERINDIA.png')"></div></div>
+    <div class="quiz-inner">
+      <div class="quiz-header"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" style="height:100px;width:auto;border-radius:0 0 10px 10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));margin-top:-10px"><div class="quiz-progress">
+          <span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot active"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>
+        </div>
+      </div>
+      <div class="quiz-question-wrap">
+        <span class="quiz-step-num">3</span>
+        <div class="quiz-category">Over jullie reisvoorkeuren</div>
+        <div class="quiz-question">Wat zien jullie kinderen het liefst op reis?</div>
+        <div class="quiz-answers-grid">
+          <div class="quiz-answer-card" onclick="selectCard(this, 'q3')">
+            <div class="quiz-answer-card-img" style="background-image:url('./images/ORANG.webp')"></div>
+            <div class="quiz-answer-card-text">Dieren en natuur. Van orang-oetans tot tijgers</div>
+          </div>
+          <div class="quiz-answer-card" onclick="selectCard(this, 'q3')">
+            <div class="quiz-answer-card-img" style="background-image:url('./images/SNORKELEN.png')"></div>
+            <div class="quiz-answer-card-text">Strand, zwemmen en snorkelen in helder water</div>
+          </div>
+          <div class="quiz-answer-card" onclick="selectCard(this, 'q3')">
+            <div class="quiz-answer-card-img" style="background-image:url('./images/BOROBUDUR.webp')"></div>
+            <div class="quiz-answer-card-text">Tempels, forten en spannende geschiedenis</div>
+          </div>
+          <div class="quiz-answer-card" onclick="selectCard(this, 'q3')">
+            <div class="quiz-answer-card-img" style="background-image:url('./images/RAFTING.webp')"></div>
+            <div class="quiz-answer-card-text">Actief bezig zijn. Hiken, raften of fietsen</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+  <!-- VRAAG 4: Hoe actief -->
+  <div class="quiz-screen" id="q4">
+    <div class="quiz-bg"><div class="quiz-bg-img" style="background-image:url('./images/GERGETI.webp')"></div></div>
+    <div class="quiz-inner">
+      <div class="quiz-header"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" style="height:100px;width:auto;border-radius:0 0 10px 10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));margin-top:-10px"><div class="quiz-progress">
+          <span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot active"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>
+        </div>
+      </div>
+      <div class="quiz-question-wrap">
+        <span class="quiz-step-num">4</span>
+        <div class="quiz-category">Over jullie reisritme</div>
+        <div class="quiz-question">Hoe ziet een perfecte vakantiedag eruit voor jullie gezin?</div>
+        <div class="quiz-answers-list">
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q4')"><span class="quiz-answer-letter">A</span>Rustig opstarten, uitgebreid ontbijten en kijken wat de dag brengt</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q4')"><span class="quiz-answer-letter">B</span>Actief bezig zijn. Hiken, fietsen of snorkelen met de kids</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q4')"><span class="quiz-answer-letter">C</span>Het lokale leven induiken. Markt bezoeken en samen koken</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q4')"><span class="quiz-answer-letter">D</span>Zo vroeg mogelijk op en de hele dag op avontuur</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+  <!-- VRAAG 5: Wat is het belangrijkste -->
+  <div class="quiz-screen" id="q5">
+    <div class="quiz-bg"><div class="quiz-bg-img" style="background-image:url('./images/KYOTO.webp')"></div></div>
+    <div class="quiz-inner">
+      <div class="quiz-header"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" style="height:100px;width:auto;border-radius:0 0 10px 10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));margin-top:-10px"><div class="quiz-progress">
+          <span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot active"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>
+        </div>
+      </div>
+      <div class="quiz-question-wrap">
+        <span class="quiz-step-num">5</span>
+        <div class="quiz-category">Over jullie reiswaarden</div>
+        <div class="quiz-question">Wat is voor jullie als gezin het allerbelangrijkste op reis?</div>
+        <div class="quiz-answers-list">
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q5')"><span class="quiz-answer-letter">A</span>Rust en ruimte. Gewoon samen zijn zonder agenda</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q5')"><span class="quiz-answer-letter">B</span>Beleving. Elke dag iets nieuws ontdekken met de kids</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q5')"><span class="quiz-answer-letter">C</span>Natuur. Ver weg van de drukte, dicht bij de wereld</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q5')"><span class="quiz-answer-letter">D</span>Cultuur. Begrijpen hoe andere mensen leven en denken</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+  <!-- VRAAG 6: Hoe ontdekken jullie -->
+  <div class="quiz-screen" id="q6">
+    <div class="quiz-bg"><div class="quiz-bg-img" style="background-image:url('./images/HEADERGEORGIA.jpg')"></div></div>
+    <div class="quiz-inner">
+      <div class="quiz-header"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" style="height:100px;width:auto;border-radius:0 0 10px 10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));margin-top:-10px"><div class="quiz-progress">
+          <span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot active"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>
+        </div>
+      </div>
+      <div class="quiz-question-wrap">
+        <span class="quiz-step-num">6</span>
+        <div class="quiz-category">Over jullie reismanier</div>
+        <div class="quiz-question">Hoe ontdekken jullie het liefst een nieuwe plek?</div>
+        <div class="quiz-answers-list">
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q6')"><span class="quiz-answer-letter">A</span>Laat ons maar rondleiden. Dan kunnen we volop genieten met de kids</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q6')"><span class="quiz-answer-letter">B</span>Zelf rijden en stoppen wanneer de kinderen iets interessants zien</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q6')"><span class="quiz-answer-letter">C</span>Het vervoer zelf is al de beleving. Trein, boot of tuk-tuk</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q6')"><span class="quiz-answer-letter">D</span>Een mix. Soms met een gids, soms lekker op eigen houtje</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+  <!-- VRAAG 7: Onbekende -->
+  <div class="quiz-screen" id="q7">
+    <div class="quiz-bg"><div class="quiz-bg-img" style="background-image:url('./images/FAMREISJAPAN.jpg')"></div></div>
+    <div class="quiz-inner">
+      <div class="quiz-header"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" style="height:100px;width:auto;border-radius:0 0 10px 10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));margin-top:-10px"><div class="quiz-progress">
+          <span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot active"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>
+        </div>
+      </div>
+      <div class="quiz-question-wrap">
+        <span class="quiz-step-num">7</span>
+        <div class="quiz-category">Over jullie avontuurlust</div>
+        <div class="quiz-question">Houden jullie van het onbekende?</div>
+        <div class="quiz-answers-list">
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q7')"><span class="quiz-answer-letter">A</span>Herkenbaar en overzichtelijk. Rust aan je hoofd met de kids</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q7')"><span class="quiz-answer-letter">B</span>Af en toe iets onverwachts is leuk, maar niet te gek</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q7')"><span class="quiz-answer-letter">C</span>Juist het onbekende maakt het bijzonder voor ons gezin</button>
+          <button class="quiz-answer-btn" onclick="selectAnswer(this, 'q7')"><span class="quiz-answer-letter">D</span>Hoe anders hoe beter. We willen echt een andere wereld zien</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+  <!-- VRAAG 8: Comfort (foto's) -->
+  <div class="quiz-screen" id="q8">
+    <div class="quiz-bg"><div class="quiz-bg-img" style="background-image:url('./images/FAMILIEINDIA.webp')"></div></div>
+    <div class="quiz-inner">
+      <div class="quiz-header"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" style="height:100px;width:auto;border-radius:0 0 10px 10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));margin-top:-10px"><div class="quiz-progress">
+          <span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot done"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="quiz-progress-dot active"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>
+        </div>
+      </div>
+      <div class="quiz-question-wrap">
+        <span class="quiz-step-num">8</span>
+        <div class="quiz-category">Over jullie reiscomfort</div>
+        <div class="quiz-question">Waar slapen jullie het liefst?</div>
+        <div class="quiz-answers-grid">
+          <div class="quiz-answer-card" onclick="selectCard(this, 'q8')">
+            <div class="quiz-answer-card-img" style="background-image:url('./images/YURT.jpg')"></div>
+            <div class="quiz-answer-card-text">Bij locals thuis of in een guesthouse. Echt ondergedompeld in de cultuur.</div>
+          </div>
+          <div class="quiz-answer-card" onclick="selectCard(this, 'q8')">
+            <div class="quiz-answer-card-img" style="background-image:url('./images/HOTEL.webp')"></div>
+            <div class="quiz-answer-card-text">Een sfeervol boutique hotel of lodge. Kleinschalig en met karakter.</div>
+          </div>
+          <div class="quiz-answer-card" onclick="selectCard(this, 'q8')">
+            <div class="quiz-answer-card-img" style="background-image:url('./images/HOTEL3.png')"></div>
+            <div class="quiz-answer-card-text">Glamping of een huisje in de natuur. Avontuur met een beetje comfort.</div>
+          </div>
+          <div class="quiz-answer-card" onclick="selectCard(this, 'q8')">
+            <div class="quiz-answer-card-img" style="background-image:url('./images/HOTEL4.jpg')"></div>
+            <div class="quiz-answer-card-text">Een comfortabel hotel. Gewoon lekker goed geregeld.</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+  <!-- FORMULIER -->
+  <div class="form-screen" id="form-screen">
+    <div class="form-bg" style="background:url('./images/HEADERCHINA.jpg') center/cover no-repeat;opacity:1"></div>
+    <div class="form-bg" style="position:absolute;inset:0;background:rgba(180,30,15,.7)"></div>
+    <a href="index.html" style="position:absolute;top:24px;right:28px;z-index:10;color:white;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;opacity:.6;transition:opacity .2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.6">Terug naar Dimsum Family</a>
+    <div class="form-inner">
+      <div class="form-title">Vul je gegevens in!</div>
+      <p class="form-sub">Om jouw resultaten uit de reiswijzer te bekijken.</p>
+      <div class="form-box">
+        <div class="form-group">
+          <label>Voornaam *</label>
+          <input type="text" placeholder="Jouw voornaam">
+        </div>
+        <div class="form-group">
+          <label>Achternaam *</label>
+          <input type="text" placeholder="Jouw achternaam">
+        </div>
+        <div class="form-group">
+          <label>E-mailadres *</label>
+          <input type="email" placeholder="jouw@email.nl">
+        </div>
+        <div class="form-privacy" style="font-size:12px;padding:12px;background:var(--cream);border-radius:2px">
+          <input type="checkbox">
+          <span style="color:var(--dark)">Ik ontvang graag persoonlijke reistips die passen bij ons reisprofiel</span>
+        </div>
+        <button class="form-submit">Toon mijn reisprofiel!</button>
+        <p style="font-size:10px;color:var(--muted);margin-top:10px;font-family:'Montserrat',sans-serif">*Je kunt je te allen tijde afmelden voor onze mailings.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- GREY FOOTER -->
+<section class="grey-footer">
+  <div class="grey-footer-inner">
+    <div class="grey-newsletter">
+      <h3>Ontvang onze nieuwsbrief</h3>
+      <p class="label">Uw email-adres:</p>
+      <input type="email" placeholder="Uw email-adres">
+      <label><input type="checkbox"> Ik ga akkoord met het gebruik van mijn e-mail adres, zodat ik de nieuwsbrief van Dimsum Reizen kan ontvangen.</label>
+      <button class="grey-btn-red">Inschrijven</button>
+    </div>
+    <div class="grey-cookies">
+      <h3>Cookies en privacy</h3>
+      <p>De website van Dimsum Reizen maakt gebruik van cookies.</p>
+      <a href="https://www.dim-sum.nl/over-ons/cookiebeleid" target="_blank">Cookiebeleid Dimsum Reizen</a>
+      <a href="https://www.dim-sum.nl/over-ons/privacy-beleid" target="_blank">Privacy policy</a>
+    </div>
+    <div class="grey-social">
+      <h3>Social media</h3>
+      <div class="grey-social-icons">
+        <a href="https://www.facebook.com/dimsumreizen/" target="_blank" class="grey-icon-link"><img src="./images/FB.png" alt="Facebook" class="grey-icon-img"></a>
+        <a href="https://www.flickr.com/photos/dimsumreizen/albums/" target="_blank" class="grey-icon-link"><img src="./images/FLICKR.png" alt="Flickr" class="grey-icon-img"></a>
+        <a href="https://www.instagram.com/dimsumreizen" target="_blank" class="grey-icon-link"><img src="./images/INSTA.png" alt="Instagram" class="grey-icon-img"></a>
+        <a href="https://www.youtube.com/channel/UCAIsAiCnMesf09V9-vNQwxg" target="_blank" class="grey-icon-link"><img src="./images/YT.png" alt="YouTube" class="grey-icon-img"></a>
+      </div>
+    </div>
+  </div>
+  <div class="green-element"><img src="./images/GROENELEMENT.webp" alt="" class="green-element-img"></div>
+</section>
+
+<footer class="footer-red">
+  <div class="footer-red-inner">
+    <div>
+      <h3>Alle Dimsum bestemmingen</h3>
+      <div class="footer-destinations">
+        <div><a href="cambodja.html">Cambodja</a><a href="china.html">China</a><a href="georgie.html">Georgië</a><a href="india.html">India</a><a href="indonesie.html">Indonesië</a><a href="japan.html">Japan</a></div>
+        <div><a href="maleisie.html">Maleisië</a><a href="srilanka.html">Sri Lanka</a><a href="thailand.html">Thailand</a><a href="vietnam.html">Vietnam</a></div>
+        <div><a href="egypte.html">Egypte</a><a href="jordanie.html">Jordanië</a><a href="oman.html">Oman</a></div>
+      </div>
+    </div>
+    <div>
+      <h3>Certificeringen</h3>
+      <div class="footer-certs">
+        <div class="footer-cert"><img src="./images/SGR.png" alt="SGR"></div>
+        <div class="footer-cert"><img src="./images/ANVR.webp" alt="ANVR"></div>
+        <div class="footer-cert"><img src="./images/CALAMITEITENFONDS.png" alt="Calamiteitenfonds"></div>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p><strong>Dimsum Reizen</strong></p>
+      <p>Minrebroederstraat 5</p>
+      <p>3512 GS Utrecht</p>
+      <div class="email">✉ info@dim-sum.nl</div>
+      <a href="tel:+31302300847" class="footer-phone">📞 +31 (0)30 - 2300847</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© Dimsum Reizen - Privacy policy</div>
+</footer>
+
+<script>
+let currentScreen = 'start-screen';
+
+function startQuiz() {
+  const start = document.getElementById('start-screen');
+  start.style.transition = 'opacity .5s ease';
+  start.style.opacity = '0';
+  setTimeout(() => showScreen('q1'), 300);
+}
+
+function showScreen(id) {
+  const current = document.querySelector('.quiz-screen.active, .form-screen.active');
+  const doShow = () => {
+    document.querySelectorAll('.start-screen, .quiz-screen, .form-screen').forEach(s => {
+      s.classList.remove('active');
+      s.style.display = 'none';
+      s.style.opacity = '0';
+    });
+    const target = document.getElementById(id);
+    if (target) {
+      target.style.display = 'flex';
+      target.style.opacity = '0';
+      if (id !== 'start-screen') target.classList.add('active');
+      window.scrollTo(0, 0);
+      currentScreen = id;
+      requestAnimationFrame(() => {
+        target.style.transition = 'opacity .5s ease';
+        target.style.opacity = '1';
+      });
+    }
+  };
+  if (current) {
+    current.style.transition = 'opacity .3s ease';
+    current.style.opacity = '0';
+    setTimeout(doShow, 300);
+  } else {
+    doShow();
+  }
+}
+
+function selectAnswer(btn, questionId) {
+  const parent = btn.closest('.quiz-answers-list');
+  parent.querySelectorAll('.quiz-answer-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const nextMap = {q1:'q2',q2:'q3',q3:'q4',q4:'q5',q5:'q6',q6:'q7',q7:'q8',q8:'form-screen'};
+  setTimeout(() => showScreen(nextMap[questionId]), 300);
+}
+
+function selectCard(card, questionId) {
+  const parent = card.closest('.quiz-answers-grid');
+  parent.querySelectorAll('.quiz-answer-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  const nextMap = {q1:'q2',q2:'q3',q3:'q4',q4:'q5',q5:'q6',q6:'q7',q7:'q8',q8:'form-screen'};
+  setTimeout(() => showScreen(nextMap[questionId]), 300);
+}
+
+function goNext(currentId, nextId) {
+  showScreen(nextId);
+}
+
+function goBack(prevId) {
+  showScreen(prevId);
+}
+
+function positionPhoneBtn() {
+  const w = document.querySelector('.nav-cta-wrap'), b = document.getElementById('nav-phone-btn');
+  if (!w || !b) return;
+  const r = w.getBoundingClientRect();
+  b.style.left = (Math.min(r.right, window.innerWidth - 40) - b.offsetWidth) + 'px';
+}
+window.addEventListener('load', positionPhoneBtn);
+window.addEventListener('resize', positionPhoneBtn);
+</script>
+</body>
+</html>

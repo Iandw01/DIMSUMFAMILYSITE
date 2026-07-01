@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimsum Family — Familiebestemmingen</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C8321E;--dark-red:#A52714;--cream:#F5F0EB;--dark:#635E5A;--muted:#6B6560;--light-muted:#8A8580;--border:#E8E3DE}
+body{font-family:'Montserrat',sans-serif;color:var(--dark);background:var(--cream);overflow-x:hidden;font-size:13px}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;padding:0 40px;height:36px;background:white;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nav-logo{flex-shrink:0;display:flex;align-items:center;position:relative;z-index:101}
+.nav-logo-img{height:80px;width:auto;border-radius:0 0 10px 10px;position:relative;top:20px}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-link{font-size:12px;font-weight:600;color:var(--dark);cursor:pointer;padding:0 14px;transition:all .2s;background:none;border:none;font-family:inherit;height:36px;display:flex;align-items:center}
+.nav-link:hover{background:var(--red);color:white !important}
+.nav-link:hover .arrow{color:white}
+.nav-link.red{color:var(--dark)}
+.nav-link .arrow{font-size:10px;margin-left:3px}
+.nav-dropdown-wrap{position:relative;height:36px;display:flex;align-items:center}
+
+.nav-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:white;border-radius:0;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:28px 30px 20px;min-width:480px;margin-top:0;z-index:200;display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.nav-dropdown-wrap:hover .nav-dropdown{opacity:1;visibility:visible;pointer-events:auto}
+.nav-dropdown-col{flex:1;display:flex;flex-direction:column;align-self:flex-start}
+.nav-dropdown-col h4{font-weight:800;font-size:12px;margin-bottom:6px;color:var(--dark);line-height:1}
+.nav-dropdown-col a{display:block;font-size:11px;color:var(--muted);padding:3px 0;transition:color .2s;font-weight:400}
+.nav-dropdown-col a:hover{color:var(--red);background:none}
+.nav-dropdown-divider{width:1px;background:var(--border);margin:0 28px}
+
+
+.nav-cta{background:var(--red);color:white;border:none;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;transition:background .2s}
+.nav-cta:hover{background:var(--dark-red)}
+.nav-cta-wrap{position:relative}
+.nav-phone-btn{position:fixed;top:36px;background:#4A8FD4;color:white;border:none;padding:9px 20px;border-radius:0 0 8px 8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;text-decoration:none;transition:background .2s;z-index:99;opacity:0}
+.nav-phone-btn:hover{background:#3a7bbf}
+.nav-phone-btn svg{width:14px;height:14px;fill:white;flex-shrink:0}
+
+/* PAGE HEADER */
+.page-header{padding:90px 40px 20px;max-width:1400px;margin:0 auto}
+.page-header h1{font-weight:900;font-size:32px;margin-bottom:12px;color:var(--dark)}
+.page-header p{font-size:14px;color:var(--muted);line-height:1.6;max-width:600px}
+.breadcrumb{font-size:12px;color:var(--light-muted);margin-bottom:20px}
+.breadcrumb a{color:var(--red);font-weight:600}
+.breadcrumb a:hover{text-decoration:underline}
+
+/* DESTINATIONS GRID */
+.dest-section{padding:10px 40px 40px;max-width:1400px;margin:0 auto}
+.dest-section h2{font-weight:800;font-size:20px;margin-bottom:20px;color:var(--red)}
+.dest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:50px}
+.dest-card{background:white;border-radius:0;overflow:hidden;transition:transform .3s,box-shadow .3s;box-shadow:2px 3px 8px rgba(0,0,0,.06);cursor:pointer}
+.dest-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.dest-card-img{width:100%;height:140px;background:#B8C4A8;display:flex;align-items:center;justify-content:center;color:var(--light-muted);font-size:12px}
+.dest-card-body{padding:12px}
+.dest-card-title{font-weight:700;font-size:14px;color:var(--dark);margin-bottom:4px}
+.dest-card-title a{color:var(--dark);transition:color .2s}
+.dest-card-title a:hover{color:var(--red)}
+.dest-card-sub{font-size:11px;color:var(--muted)}
+
+/* TRUSTPILOT */
+.trustpilot-section{padding:30px 0;max-width:100%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:white}
+.tp-row{display:flex;align-items:center;justify-content:center;gap:24px;max-width:1000px;margin:0 auto;padding:0 40px}
+.tp-score{flex-shrink:0;text-align:center;min-width:140px;color:var(--dark);display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.tp-score-label{font-weight:700;font-size:16px;margin-bottom:4px;font-style:italic;color:var(--dark)}
+.tp-stars-big{display:inline-flex;gap:2px;margin-bottom:4px}
+.tp-star-block{background:#00B67A;color:white;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tp-count{font-size:11px;color:var(--light-muted);margin-top:2px}
+.tp-brand{font-size:14px;color:var(--dark);font-weight:700;margin-top:4px}
+.tp-brand .tp-brand-star{color:#00B67A;font-size:16px}
+.tp-reviews-row{display:flex;gap:20px;flex:1}
+.tp-review{flex:1}
+.tp-review-stars{display:inline-flex;gap:1px;margin-bottom:5px}
+.tp-review-star{background:#00B67A;color:white;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px}
+.tp-review-verified{color:#00B67A;font-size:9px;margin-left:4px;font-weight:600}
+.tp-review-title{font-weight:700;font-size:11px;margin-bottom:2px;color:var(--dark)}
+.tp-review-text{font-size:10px;color:var(--muted);line-height:1.4;margin-bottom:4px}
+.tp-review-author{font-size:9px;color:var(--light-muted)}
+.tp-arrow{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--muted);transition:all .2s}
+.tp-arrow:hover{border-color:var(--dark);color:var(--dark)}
+.tp-note{font-size:10px;color:var(--light-muted);margin-top:8px;text-align:center}
+
+/* GREY FOOTER */
+.grey-footer{background:#E8E3DE;padding:50px 60px 50px;position:relative;overflow:hidden}
+.grey-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px}
+.grey-footer h3{font-weight:800;font-size:13px;margin-bottom:10px;color:var(--dark)}
+.grey-newsletter .label{font-size:11px;color:var(--dark);margin-bottom:6px}
+.grey-newsletter input[type="email"]{width:100%;padding:10px 14px;border:1px solid #ccc;border-radius:0;font-family:inherit;font-size:11px;margin-bottom:10px;background:white;outline:none}
+.grey-newsletter input[type="email"]:focus{border-color:var(--red)}
+.grey-newsletter label{font-size:10px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;cursor:pointer;line-height:1.5}
+.grey-newsletter input[type="checkbox"]{width:14px;height:14px;margin-top:2px;flex-shrink:0}
+.grey-btn-red{background:var(--red);color:white;border:none;padding:10px 24px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+.grey-btn-red:hover{background:var(--dark-red)}
+.grey-cookies p{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.grey-cookies a{color:var(--red);font-weight:700;font-size:11px;display:block;margin-bottom:4px}
+.grey-cookies a:hover{text-decoration:underline}
+.grey-social-icons{display:flex;gap:8px;margin-top:4px}
+.grey-icon-link{display:block;width:32px;height:32px;border-radius:6px;overflow:hidden;transition:opacity .2s}
+.grey-icon-link:hover{opacity:.8}
+.grey-icon-img{width:100%;height:100%;object-fit:cover}
+.green-element{position:absolute;bottom:0;right:0;width:200px;height:200px;pointer-events:none}
+.green-element-img{width:100%;height:100%;object-fit:contain;object-position:bottom right}
+
+/* FOOTER */
+.footer-red{background:var(--red);color:white;padding:60px 60px 20px}
+.footer-red-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
+.footer-red h3{font-weight:800;font-size:13px;margin-bottom:14px;color:white}
+.footer-destinations{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 32px}
+.footer-destinations a{display:block;font-size:11px;color:rgba(255,255,255,.8);padding:4px 0;transition:color .2s}
+.footer-destinations a:hover{color:white}
+.footer-certs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.footer-cert{background:white;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;width:60px;height:60px}
+.footer-cert img{max-width:100%;max-height:100%;object-fit:contain}
+.footer-maatwerk{display:block;width:100%;padding:10px;border:2px solid white;border-radius:8px;background:transparent;color:white;font-size:13px;font-weight:600;text-align:center;cursor:pointer;font-family:inherit;margin-top:12px;transition:background .2s}
+.footer-maatwerk:hover{background:rgba(255,255,255,.1)}
+.footer-contact p{font-size:11px;color:rgba(255,255,255,.9);line-height:1.7;margin-bottom:4px}
+.footer-contact .email{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:white}
+.footer-phone{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 18px;border:2px solid white;border-radius:30px;color:white;font-size:11px;font-weight:600;cursor:pointer;transition:background .2s}
+.footer-phone:hover{background:rgba(255,255,255,.1)}
+.footer-social-row{display:flex;gap:10px;margin-top:20px}
+.footer-social-circle{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
+.footer-social-circle:hover{background:rgba(255,255,255,.25)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 0;margin-top:40px;border-top:1px solid rgba(255,255,255,.2);text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
+
+@media(max-width:1024px){.dest-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.nav-right{display:none}.dest-grid{grid-template-columns:repeat(2,1fr)}.page-header{padding:70px 24px 30px}.dest-section{padding:20px 24px 40px}.footer-red-inner{grid-template-columns:1fr;padding:40px 24px}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="index.html"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" class="nav-logo-img"></a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <a href="bestemmingen.html" class="nav-link red">Bestemmingen <span class="arrow">▾</span></a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown-col"><h4>Azië</h4><a href="cambodja.html">Cambodja</a><a href="china.html">China</a><a href="georgie.html">Georgië</a><a href="india.html">India</a><a href="https://www.dim-sum.nl/indonesie" target="_blank">Indonesië</a><a href="https://www.dim-sum.nl/japan" target="_blank">Japan</a><a href="maleisie.html">Maleisië</a></div>
+        <div class="nav-dropdown-col"><h4 style="visibility:hidden">Azië</h4><a href="srilanka.html">Sri Lanka</a><a href="taiwan.html">Taiwan</a><a href="thailand.html">Thailand</a><a href="turkije.html">Turkije</a><a href="vietnam.html">Vietnam</a><a href="zuidkorea.html">Zuid-Korea</a></div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col"><h4>Midden-Oosten</h4><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="jordanie.html">Jordanië</a><a href="oman.html">Oman</a></div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap">
+      <a href="inspiratie.html" class="nav-link">Inspiratie <span class="arrow">▾</span></a>
+      <div class="nav-dropdown" style="min-width:420px;padding:20px 24px 16px">
+        <div class="nav-dropdown-col">
+          <h4>Inspiratie</h4>
+          <a href="reiswijzer.html">Dimsum Reiswijzer</a><a href="inspiratie.html#reisblogs">Reisblogs</a>
+          <a href="inspiratie.html#schoolvakanties">Schoolvakanties</a>
+          <a href="inspiratie.html#ervaringen">Ervaringen van onze reizigers</a>
+          <a href="inspiratie.html#inspiratiedagen">Inspiratiedagen en beurzen</a>
+        </div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col">
+          <h4>Leeftijden</h4>
+          <a href="leeftijden.html#4-11">4-11 jaar</a>
+          <a href="leeftijden.html#12plus">12+ jaar</a>
+          <a href="leeftijden.html#alle">Alle leeftijden</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap"><a href="#" class="nav-link">Over Dimsum <span class="arrow">▾</span></a><div class="nav-dropdown" style="min-width:220px;padding:20px 24px 16px"><div class="nav-dropdown-col"><a href="wie-zijn-wij.html">Wie zijn wij</a><a href="werkwijze.html">Onze werkwijze</a><a href="duurzaam-reizen.html">Duurzaam reizen</a><a href="zeker-op-reis.html">Zeker op reis</a></div></div></div>
+    <a href="contact.html" class="nav-link">Contact</a><div class="nav-cta-wrap">
+      <button class="nav-cta" onclick="window.location='reisplan.html'">Ons Reisplan</button>
+    </div>
+    <a href="tel:+31302300847" class="nav-phone-btn" id="nav-phone-btn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      +31 (0)30 – 2300847
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">Home</a> ›  Bestemmingen</div>
+  <h1>Familiebestemmingen</h1>
+  <p>Ontdek alle bestemmingen in Azië en het Midden-Oosten die geschikt zijn voor een familiereis. Elke reis wordt volledig op maat samengesteld, afgestemd op jullie gezin.</p>
+</div>
+
+<!-- DESTINATIONS -->
+<section class="dest-section">
+  <h2>Azië</h2>
+  <div class="dest-grid">
+    <a href="cambodja.html" class="dest-card"><div class="dest-card-img" style="background-image:url(./images/CAMBODJAHEADER.png);background-size:cover;background-position:center"></div><div class="dest-card-body"><div class="dest-card-title">Cambodja</div><div class="dest-card-sub">Tempels, natuur & cultuur</div></div></a>
+    <a href="china.html" class="dest-card"><div class="dest-card-img" style="background-image:url(./images/HEADERCHINA.jpg);background-size:cover;background-position:center"></div><div class="dest-card-body"><div class="dest-card-title">China</div><div class="dest-card-sub">De Muur, panda's & dim sum</div></div></a>
+    <a href="georgie.html" class="dest-card"><div class="dest-card-img" style="background-image:url(./images/HEADERGEORGIA.jpg);background-size:cover;background-position:center"></div><div class="dest-card-body"><div class="dest-card-title">Georgië</div><div class="dest-card-sub">Bergen, cultuur & gastvrijheid</div></div></a>
+    <a href="india.html" class="dest-card"><div class="dest-card-img" style="background-image:url(./images/HEADERINDIA.png);background-size:cover;background-position:center 75%"></div><div class="dest-card-body"><div class="dest-card-title">India</div><div class="dest-card-sub">Kleurrijk, divers & betoverend</div></div></a>
+    <a href="indonesie.html" class="dest-card"><div class="dest-card-img" style="background-image:url(./images/BESTEMMINGINDONESIA.webp);background-size:cover;background-position:center 40%"></div><div class="dest-card-body"><div class="dest-card-title">Indonesië</div><div class="dest-card-sub">Bali, Lombok & Komodo</div></div></a>
+    <a href="japan.html" class="dest-card"><div class="dest-card-img" style="background-image:url(./images/JAPANHEROKID.png);background-size:cover;background-position:center 30%"></div><div class="dest-card-body"><div class="dest-card-title">Japan</div><div class="dest-card-sub">Tempels, sushi & snelle treinen</div></div></a>
+    <a href="maleisie.html" class="dest-card"><div class="dest-card-img" style="background:url(./images/HEADERMALEISIE.webp) center 70%/cover no-repeat"></div><div class="dest-card-body"><div class="dest-card-title">Maleisië</div><div class="dest-card-sub">Regenwoud, strand & cultuur</div></div></a>
+    <a href="srilanka.html" class="dest-card"><div class="dest-card-img" style="background:url(./images/BESTEMMINGSRILANKA.webp) center/cover no-repeat"></div><div class="dest-card-body"><div class="dest-card-title">Sri Lanka</div><div class="dest-card-sub">Safari, strand & theeplantages</div></div></a>
+    <a href="taiwan.html" class="dest-card"><div class="dest-card-img" style="background:url(./images/BESTEMMINGTAIWAN.webp) center/cover no-repeat"></div><div class="dest-card-body"><div class="dest-card-title">Taiwan</div><div class="dest-card-sub">Nachtmarkten, natuur & tempels</div></div></a>
+    <a href="thailand.html" class="dest-card"><div class="dest-card-img" style="background:url(./images/BESTEMMINGTHAILAND.webp) center 65%/cover no-repeat"></div><div class="dest-card-body"><div class="dest-card-title">Thailand</div><div class="dest-card-sub">Strand, tempels & streetfood</div></div></a>
+    <a href="vietnam.html" class="dest-card"><div class="dest-card-img" style="background:url(./images/BESTEMMINGVIETNAM.webp) center/cover no-repeat"></div><div class="dest-card-body"><div class="dest-card-title">Vietnam</div><div class="dest-card-sub">Rijstvelden, baaien & cultuur</div></div></a>
+    <a href="zuidkorea.html" class="dest-card"><div class="dest-card-img" style="background:url(./images/BESTEMMINGSOUTHKOREA.jpeg) center/cover no-repeat"></div><div class="dest-card-body"><div class="dest-card-title">Zuid-Korea</div><div class="dest-card-sub">K-pop, paleizen & natuur</div></div></a>
+  </div>
+
+  <h2>Midden-Oosten</h2>
+  <div class="dest-grid">
+    <a href="egypte.html" class="dest-card"><div class="dest-card-img" style="background:url(./images/BESTEMMINGEGYPT.webp) center/cover no-repeat"></div><div class="dest-card-body"><div class="dest-card-title">Egypte</div><div class="dest-card-sub">Piramides, Nijl & woestijn</div></div></a>
+    <a href="emiraten.html" class="dest-card"><div class="dest-card-img" style="background:url(./images/BESTEMMINGEMIRATES.webp) center/cover no-repeat"></div><div class="dest-card-body"><div class="dest-card-title">Emiraten</div><div class="dest-card-sub">Woestijn, luxe & avontuur</div></div></a>
+    <a href="jordanie.html" class="dest-card"><div class="dest-card-img" style="background:url(./images/BESTEMMINGJORDAN.webp) center/cover no-repeat"></div><div class="dest-card-body"><div class="dest-card-title">Jordanië</div><div class="dest-card-sub">Petra, Dode Zee & Wadi Rum</div></div></a>
+    <a href="oman.html" class="dest-card"><div class="dest-card-img" style="background:url(./images/BESTEMMINGOMAN.webp) center/cover no-repeat"></div><div class="dest-card-body"><div class="dest-card-title">Oman</div><div class="dest-card-sub">Woestijn, wadis & avontuur</div></div></a>
+  </div>
+</section>
+
+<!-- TRUSTPILOT -->
+<section class="trustpilot-section">
+  <div class="tp-row">
+    <div class="tp-score" onclick="window.open('https://nl.trustpilot.com/review/dim-sum.nl?utm_medium=trustbox&utm_source=Carousel','_blank')">
+      <div class="tp-score-label">Uitstekend</div>
+      <div class="tp-stars-big"><div class="tp-star-block">★</div><div class="tp-star-block">★</div><div class="tp-star-block">★</div><div class="tp-star-block">★</div><div class="tp-star-block">★</div></div>
+      <div class="tp-count">Gebaseerd op 534 reviews</div>
+      <div class="tp-brand"><span class="tp-brand-star">★</span> Trustpilot</div>
+    </div>
+    <div class="tp-reviews-row">
+      <div class="tp-review">
+        <div class="tp-review-stars"><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div></div>
+        <div class="tp-review-title">Een mooie goed georganiseerde reis</div>
+        <div class="tp-review-text">Samen met de mensen van Dim-Sum hebben we een prachtige reis naar Japan uitgest...</div>
+        <div class="tp-review-author">E. Attinger, 22 april</div>
+      </div>
+      <div class="tp-review">
+        <div class="tp-review-stars"><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><span class="tp-review-verified">✓ Geverifieerd</span></div>
+        <div class="tp-review-title">Alles goed geregeld en toen er op het...</div>
+        <div class="tp-review-text">Alles goed geregeld en toen er op het laatste moment iets misging, hebben ze het...</div>
+        <div class="tp-review-author">Luuk, 11 april</div>
+      </div>
+      <div class="tp-review">
+        <div class="tp-review-stars"><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div></div>
+        <div class="tp-review-title">Tweede China rondreis</div>
+        <div class="tp-review-text">Dit jaar voor de tweede keer onze rondreis door China door Dimsum Reizen laten r...</div>
+        <div class="tp-review-author">R.R. Casteleijn, 4 april</div>
+      </div>
+    </div>
+    <div class="tp-arrow">›</div>
+  </div>
+  <div class="tp-note">Onze reviews met 4 en 5 sterren</div>
+</section>
+
+<!-- GREY FOOTER: Newsletter, Cookies, Social -->
+<section class="grey-footer">
+  <div class="grey-footer-inner">
+    <div class="grey-newsletter">
+      <h3>Ontvang onze nieuwsbrief</h3>
+      <p class="label">Uw email-adres:</p>
+      <input type="email" placeholder="Uw email-adres">
+      <label><input type="checkbox"> Ik ga akkoord met het gebruik van mijn e-mail adres, zodat ik de nieuwsbrief van Dimsum Reizen kan ontvangen.</label>
+      <button class="grey-btn-red">Inschrijven</button>
+    </div>
+    <div class="grey-cookies">
+      <h3>Cookies en privacy</h3>
+      <p>De website van Dimsum Reizen maakt gebruik van cookies. Deze cookies onderscheiden we in de categorieën functionele, analytische, advertentie en Social Media Cookies.</p>
+      <a href="https://www.dim-sum.nl/over-ons/cookiebeleid" target="_blank">Cookiebeleid Dimsum Reizen</a>
+      <a href="https://www.dim-sum.nl/over-ons/privacy-beleid" target="_blank">Privacy policy</a>
+    </div>
+    <div class="grey-social">
+      <h3>Social media</h3>
+      <div class="grey-social-icons">
+        <a href="https://www.facebook.com/dimsumreizen/" target="_blank" class="grey-icon-link"><img src="./images/FB.png" alt="Facebook" class="grey-icon-img"></a>
+        <a href="https://www.flickr.com/photos/dimsumreizen/albums/" target="_blank" class="grey-icon-link"><img src="./images/FLICKR.png" alt="Flickr" class="grey-icon-img"></a>
+        <a href="https://www.instagram.com/dimsumreizen" target="_blank" class="grey-icon-link"><img src="./images/INSTA.png" alt="Instagram" class="grey-icon-img"></a>
+        <a href="https://www.youtube.com/channel/UCAIsAiCnMesf09V9-vNQwxg" target="_blank" class="grey-icon-link"><img src="./images/YT.png" alt="YouTube" class="grey-icon-img"></a>
+      </div>
+    </div>
+  </div>
+  <div class="green-element"><img src="./images/GROENELEMENT.webp" alt="" class="green-element-img"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-red">
+  <div class="footer-red-inner">
+    <div>
+      <h3>Alle Dimsum bestemmingen</h3>
+      <div class="footer-destinations">
+        <div><a href="https://www.dim-sum.nl/armenie" target="_blank">Armenië</a><a href="https://www.dim-sum.nl/azerbeidzjan" target="_blank">Azerbeidzjan</a><a href="https://www.dim-sum.nl/bangladesh" target="_blank">Bangladesh</a><a href="https://www.dim-sum.nl/bhutan" target="_blank">Bhutan</a><a href="https://www.dim-sum.nl/cambodja" target="_blank">Cambodja</a><a href="https://www.dim-sum.nl/centraal-azie" target="_blank">Centraal Azië</a><a href="https://www.dim-sum.nl/china" target="_blank">China</a><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="https://www.dim-sum.nl/filipijnen" target="_blank">Filipijnen</a><a href="https://www.dim-sum.nl/georgie" target="_blank">Georgië</a><a href="india.html">India</a><a href="https://www.dim-sum.nl/indonesie" target="_blank">Indonesië</a><a href="https://www.dim-sum.nl/iran" target="_blank">Iran</a></div>
+        <div><a href="https://www.dim-sum.nl/japan" target="_blank">Japan</a><a href="jordanie.html">Jordanië</a><a href="https://www.dim-sum.nl/kazachstan" target="_blank">Kazachstan</a><a href="https://www.dim-sum.nl/kirgizstan" target="_blank">Kirgizstan</a><a href="https://www.dim-sum.nl/ladakh" target="_blank">Ladakh</a><a href="https://www.dim-sum.nl/laos" target="_blank">Laos</a><a href="https://www.dim-sum.nl/libanon" target="_blank">Libanon</a><a href="maleisie.html">Maleisië</a><a href="https://www.dim-sum.nl/midden-oosten" target="_blank">Midden-Oosten</a><a href="https://www.dim-sum.nl/mongolie" target="_blank">Mongolië</a><a href="https://www.dim-sum.nl/myanmar" target="_blank">Myanmar</a><a href="https://www.dim-sum.nl/nepal" target="_blank">Nepal</a><a href="https://www.dim-sum.nl/oezbekistan" target="_blank">Oezbekistan</a><a href="oman.html">Oman</a></div>
+        <div><a href="https://www.dim-sum.nl/pakistan" target="_blank">Pakistan</a><a href="https://www.dim-sum.nl/papoea" target="_blank">Papoea</a><a href="https://www.dim-sum.nl/nieuw-guinea" target="_blank">Nieuw Guinea</a><a href="https://www.dim-sum.nl/saoedi-arabie" target="_blank">Saoedi-Arabië</a><a href="srilanka.html">Sri Lanka</a><a href="https://www.dim-sum.nl/tadzjikistan" target="_blank">Tadzjikistan</a><a href="taiwan.html">Taiwan</a><a href="thailand.html">Thailand</a><a href="https://www.dim-sum.nl/tibet" target="_blank">Tibet</a><a href="turkije.html">Turkije</a><a href="https://www.dim-sum.nl/turkmenistan" target="_blank">Turkmenistan</a><a href="vietnam.html">Vietnam</a><a href="zuidkorea.html">Zuid-Korea</a></div>
+      </div>
+    </div>
+    <div>
+      <h3>Certificeringen</h3>
+      <div class="footer-certs">
+        <div class="footer-cert"><img src="./images/SGR.png" alt="SGR"></div>
+        <div class="footer-cert"><img src="./images/SGRZ.jpg" alt="SGRZ"></div>
+        <div class="footer-cert"><img src="./images/ANVR.webp" alt="ANVR"></div>
+        <div class="footer-cert"><img src="./images/CALAMITEITENFONDS.png" alt="Calamiteitenfonds"></div>
+        <div class="footer-cert"><img src="./images/TREESFORALL.webp" alt="Trees for All"></div>
+        <div class="footer-cert"><img src="./images/DEMAATWERK.png" alt="De Maatwerk Specialisten"></div>
+      </div>
+
+    </div>
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p><strong>Dimsum Reizen</strong></p>
+      <p>Minrebroederstraat 5</p>
+      <p>3512 GS Utrecht</p>
+      <p>The Netherlands</p>
+      <div class="email">✉ info@dim-sum.nl</div>
+      <a href="#" class="footer-phone">📞 +31 (0)30 - 2300847</a>
+      <div class="footer-social-row">
+        <div class="footer-social-circle">f</div>
+        <div class="footer-social-circle">✉</div>
+        <div class="footer-social-circle">▶</div>
+        <div class="footer-social-circle">P</div>
+        <div class="footer-social-circle">X</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© Dimsum Reizen - Privacy policy</div>
+</footer>
+
+<script>
+function positionPhoneBtn() {
+  const wrap = document.querySelector('.nav-cta-wrap');
+  const btn = document.getElementById('nav-phone-btn');
+  if (!wrap || !btn) return;
+  const r = wrap.getBoundingClientRect();
+  const btnWidth = btn.offsetWidth;
+  const rightEdge = Math.min(r.right, window.innerWidth - 40);
+  btn.style.left = (rightEdge - btnWidth) + 'px';
+}
+window.addEventListener('load', function(){ positionPhoneBtn(); document.getElementById('nav-phone-btn').style.opacity='1'; });
+window.addEventListener('resize', positionPhoneBtn);
+</script>
+</body>
+</html>

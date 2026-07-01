@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimsum Family — Inspiratie</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C8321E;--dark-red:#A52714;--cream:#F5F0EB;--dark:#635E5A;--muted:#6B6560;--light-muted:#8A8580;--border:#E8E3DE}
+body{font-family:'Montserrat',sans-serif;color:var(--dark);background:var(--cream);overflow-x:hidden;font-size:13px}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;padding:0 40px;height:36px;background:white;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nav-logo{flex-shrink:0;display:flex;align-items:center;position:relative;z-index:101}
+.nav-logo-img{height:80px;width:auto;border-radius:0 0 10px 10px;position:relative;top:20px}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-link{font-size:12px;font-weight:600;color:var(--dark);cursor:pointer;padding:0 14px;transition:all .2s;background:none;border:none;font-family:inherit;height:36px;display:flex;align-items:center}
+.nav-link:hover{background:var(--red);color:white !important}
+.nav-link:hover .arrow{color:white}
+.nav-link .arrow{font-size:10px;margin-left:3px}
+.nav-dropdown-wrap{position:relative;height:36px;display:flex;align-items:center}
+.nav-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:white;border-radius:0;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:28px 30px 20px;min-width:480px;margin-top:0;z-index:200;display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.nav-dropdown-wrap:hover .nav-dropdown{opacity:1;visibility:visible;pointer-events:auto}
+.nav-dropdown-col{flex:1;display:flex;flex-direction:column;align-self:flex-start}
+.nav-dropdown-col h4{font-weight:800;font-size:12px;margin-bottom:6px;color:var(--dark);line-height:1}
+.nav-dropdown-col a{display:block;font-size:11px;color:var(--muted);padding:3px 0;transition:color .2s;font-weight:400}
+.nav-dropdown-col a:hover{color:var(--red)}
+.nav-dropdown-divider{width:1px;background:var(--border);margin:0 28px}
+.nav-cta{background:var(--red);color:white;border:none;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;transition:background .2s}
+.nav-cta:hover{background:var(--dark-red)}
+.nav-cta-wrap{position:relative}
+.nav-phone-btn{position:fixed;top:36px;background:#4A8FD4;color:white;border:none;padding:9px 20px;border-radius:0 0 8px 8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;text-decoration:none;transition:background .2s;z-index:99;opacity:0}
+.nav-phone-btn:hover{background:#3a7bbf}
+.nav-phone-btn svg{width:14px;height:14px;fill:white;flex-shrink:0}
+
+/* HERO */
+.hero{min-height:26vh;position:relative;overflow:hidden;margin-top:0}
+.hero-bg{position:absolute;inset:0;background:url('./images/HEADERGEORGIA.jpg') center 40%/cover no-repeat;background-color:#1a3a2a}
+.hero-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 50%,transparent 75%)}
+.hero-bg::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,rgba(0,0,0,.25),transparent)}
+.hero-content{position:relative;z-index:2;padding:120px 40px 36px;max-width:1400px;margin:0 auto}
+.hero-breadcrumb{font-size:11px;color:rgba(255,255,255,.7);margin-bottom:16px}
+.hero-breadcrumb a{color:rgba(255,255,255,.85);font-weight:600}
+.hero-breadcrumb a:hover{color:white}
+.hero-title{font-weight:900;font-size:clamp(28px,4vw,42px);color:white;line-height:1.05;margin-bottom:12px;text-shadow:1px 1px 6px rgba(0,0,0,.4);max-width:520px}
+.hero-subtitle{font-size:14px;color:rgba(255,255,255,.9);line-height:1.6;max-width:440px;font-weight:500;text-shadow:1px 1px 4px rgba(0,0,0,.3)}
+.hero-wave{position:absolute;bottom:0;left:0;right:0;z-index:4;line-height:0}
+.hero-wave svg{width:100%;height:60px}
+
+/* ANCHOR NAV */
+.anchor-nav{background:white;border-bottom:1px solid var(--border);position:sticky;top:36px;z-index:50}
+.anchor-nav-inner{max-width:1400px;margin:0 auto;padding:0 40px;display:flex;justify-content:center;gap:0}
+.anchor-nav-link{padding:10px 20px;font-size:12px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;cursor:pointer;white-space:nowrap}
+.anchor-nav-link:hover{color:var(--red);border-bottom-color:var(--red)}
+.anchor-nav-link.active{color:var(--red);border-bottom-color:var(--red)}
+
+/* SECTIONS */
+.insp-section{padding:32px 40px 60px;max-width:1400px;margin:0 auto}
+.insp-section:nth-child(even){background:white;max-width:100%;padding:60px 0}
+.insp-section:nth-child(even) .insp-inner{max-width:1400px;margin:0 auto;padding:0 40px}
+.insp-section-label{font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.insp-section h2{font-weight:900;font-size:24px;color:var(--dark);margin-bottom:8px}
+.insp-section-sub{font-size:13px;color:var(--muted);line-height:1.7;max-width:600px;margin-bottom:28px}
+.divider{width:60px;height:2px;background:var(--red);opacity:.4;border-radius:2px;margin-bottom:32px}
+
+/* BLOG CARDS */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.blog-card{background:white;border-radius:6px;box-shadow:2px 4px 14px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.blog-card-cta{background:var(--cream);border:1.5px dashed var(--red)}
+.blog-card-cta .blog-card-img{background:var(--red);display:flex;align-items:center;justify-content:center}
+.blog-card-cta .blog-card-img svg{width:36px;height:36px;stroke:white;fill:none;stroke-width:2}
+.blog-card-cta .blog-card-meta{color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:10px}
+.blog-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.blog-card-img{height:190px;background:#C4B8A8;flex-shrink:0;position:relative}
+.blog-card-img::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:16px;background:white;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,55 C120,70 240,40 360,55 C480,70 600,40 720,55 C840,70 960,40 1080,55 C1200,70 1320,40 1440,55 L1440,80 L0,80 Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,55 C120,70 240,40 360,55 C480,70 600,40 720,55 C840,70 960,40 1080,55 C1200,70 1320,40 1440,55 L1440,80 L0,80 Z'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.blog-card-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.blog-card-meta{font-size:11px;color:var(--light-muted);margin-bottom:8px}
+.blog-card-title{font-weight:800;font-size:15px;color:var(--dark);margin-bottom:10px;line-height:1.35}
+.blog-card-desc{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:16px;flex:1}
+.blog-card-link{font-size:11px;font-weight:700;color:white;background:var(--red);border:1.5px solid var(--red);border-radius:4px;padding:8px 18px;display:inline-block;width:fit-content;transition:all .2s}
+.blog-card-link:hover{background:var(--dark-red);border-color:var(--dark-red)}
+
+@media(max-width:900px){.blog-grid{grid-template-columns:1fr}}
+
+/* SCHOOLVAKANTIES */
+.vakantie-blok{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:20px 0}
+.vakantie-blok.reverse .vakantie-img{order:2}
+.vakantie-blok.reverse .vakantie-text{order:1}
+.vakantie-img{height:280px;border-radius:6px;background:#C4B8A8;box-shadow:2px 4px 14px rgba(0,0,0,.08)}
+.vakantie-tag{display:inline-block;font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.vakantie-text h3{font-weight:900;font-size:20px;color:var(--dark);margin-bottom:4px}
+.vakantie-period{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:16px}
+.vakantie-text p{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:18px}
+.vakantie-bestemmingen-label{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:10px}
+.vakantie-bestemmingen{display:flex;flex-wrap:wrap;gap:8px}
+.vakantie-bestemmingen a{font-size:11px;font-weight:700;color:var(--red);background:var(--cream);border:1.5px solid var(--border);border-radius:20px;padding:7px 16px;transition:all .2s}
+.vakantie-bestemmingen a:hover{background:var(--red);color:white;border-color:var(--red)}
+
+@media(max-width:900px){.vakantie-blok{grid-template-columns:1fr;gap:20px}.vakantie-blok.reverse .vakantie-img{order:1}.vakantie-blok.reverse .vakantie-text{order:2}.vakantie-img{height:200px}}
+
+/* REISWIJZER CTA */
+.reiswijzer-cta{background:var(--cream);padding:40px 40px;text-align:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.reiswijzer-cta-inner{max-width:600px;margin:0 auto}
+.reiswijzer-cta h3{color:var(--dark);font-weight:800;font-size:18px;margin-bottom:8px;line-height:1.3}
+.reiswijzer-cta p{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:18px}
+.reiswijzer-cta-btn{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:white;font-weight:700;font-size:12px;padding:10px 22px;border-radius:4px;transition:all .2s}
+.reiswijzer-cta-btn:hover{background:var(--dark-red)}
+
+/* ERVARINGEN */
+.ervaringen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1100px){.ervaringen-grid{grid-template-columns:repeat(2,1fr)}}
+.ervaring-card{background:white;padding:24px;box-shadow:2px 3px 10px rgba(0,0,0,.07);position:relative;display:flex;flex-direction:column}
+.ervaring-card::before{content:'"';position:absolute;top:12px;left:20px;font-size:48px;color:var(--red);opacity:.2;font-weight:900;line-height:1}
+.ervaring-stars{color:#F5A623;font-size:14px;margin-bottom:12px}
+.ervaring-text{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:16px;font-style:italic;flex:1}
+.ervaring-meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
+.ervaring-name{font-size:12px;font-weight:700;color:var(--dark)}
+.ervaring-dest{font-size:11px;color:var(--muted)}
+
+/* INSPIRATIEDAGEN */
+.beurs-cta-strip{margin-top:32px;background:linear-gradient(135deg,var(--red),#A8332B);border-radius:10px;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.beurs-cta-strip-text{color:white;font-size:13px;font-weight:600}
+.beurs-cta-strip-text strong{font-weight:900;font-size:15px;display:block;margin-bottom:2px}
+.beurs-cta-strip a{background:white;color:var(--red);font-weight:800;font-size:12px;padding:11px 22px;border-radius:6px;white-space:nowrap;transition:transform .2s}
+.beurs-cta-strip a:hover{transform:scale(1.04)}
+.beurs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.beurs-card{background:white;border-radius:10px;box-shadow:2px 4px 16px rgba(0,0,0,.08);overflow:hidden;position:relative;transition:transform .25s,box-shadow .25s}
+.beurs-card:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:0 14px 32px rgba(0,0,0,.15)}
+.beurs-card-img{height:140px;position:relative;background:#C4B8A8}
+.beurs-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 60%)}
+.beurs-date{position:absolute;top:14px;left:14px;background:white;color:var(--red);padding:8px 12px;text-align:center;min-width:56px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.2);z-index:2;transform:rotate(-3deg)}
+.beurs-date-day{font-size:18px;font-weight:900;line-height:1}
+.beurs-date-month{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.beurs-card-citytag{position:absolute;bottom:10px;left:14px;color:white;font-weight:800;font-size:15px;text-shadow:1px 1px 4px rgba(0,0,0,.4);z-index:2}
+.beurs-info{padding:18px 20px 20px}
+.beurs-info-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.beurs-info h3{font-weight:800;font-size:14px;color:var(--dark);margin-bottom:6px}
+.beurs-info p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.beurs-info-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--red);transition:gap .2s}
+.beurs-info-link:hover{gap:9px}
+
+/* GREY FOOTER */
+.grey-footer{background:#E8E3DE;padding:50px 60px;position:relative;overflow:hidden}
+.grey-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px}
+.grey-footer h3{font-weight:800;font-size:13px;margin-bottom:10px;color:var(--dark)}
+.grey-newsletter input[type=email]{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:4px;font-size:12px;font-family:inherit;margin-bottom:8px}
+.grey-newsletter label{font-size:11px;color:var(--muted);display:flex;gap:8px;margin-bottom:12px;line-height:1.5}
+.grey-btn-red{background:var(--red);color:white;border:none;padding:9px 20px;border-radius:4px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.grey-cookies a{display:block;font-size:12px;color:var(--red);margin-top:8px}
+.grey-cookies p{font-size:12px;color:var(--muted);line-height:1.6}
+.grey-social-icons{display:flex;gap:10px;margin-top:8px}
+.grey-icon-link{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:white;border-radius:50%;transition:background .2s}
+.grey-icon-link:hover{background:var(--border)}
+.grey-icon-img{width:18px;height:18px;object-fit:contain}
+.green-element{position:absolute;bottom:0;right:0;width:200px;height:200px;pointer-events:none}
+.green-element-img{width:100%;height:100%;object-fit:contain;object-position:bottom right}
+.label{font-size:11px;color:var(--muted);margin-bottom:4px}
+
+/* FOOTER RED */
+.footer-red{background:var(--red);color:white;padding:60px 60px 20px}
+.footer-red-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
+.footer-red h3{font-weight:800;font-size:13px;margin-bottom:14px;color:white}
+.footer-destinations{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.footer-destinations a{display:block;font-size:11px;color:rgba(255,255,255,.8);padding:2px 0;transition:color .2s}
+.footer-destinations a:hover{color:white}
+.footer-certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.footer-cert{background:white;border-radius:4px;padding:6px 10px;display:flex;align-items:center;justify-content:center}
+.footer-cert img{height:28px;width:auto}
+.footer-contact p{font-size:12px;color:rgba(255,255,255,.85);margin-bottom:4px;line-height:1.6}
+.footer-contact .email{font-size:12px;color:rgba(255,255,255,.85);margin:8px 0 4px}
+.footer-phone{display:block;font-size:12px;color:rgba(255,255,255,.85);margin-bottom:12px}
+.footer-social-row{display:flex;gap:8px;margin-top:8px}
+.footer-social-circle{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:11px;color:white;cursor:pointer;transition:background .2s}
+.footer-social-circle:hover{background:rgba(255,255,255,.35)}
+.footer-bottom{max-width:1200px;margin:30px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);font-size:11px;color:rgba(255,255,255,.6)}
+
+@media(max-width:768px){
+  .nav-right{display:none}
+  .hero-content{padding:100px 24px 40px}
+  .blog-grid,.ervaringen-grid{grid-template-columns:1fr}
+  .vakantie-grid,.beurs-grid{grid-template-columns:1fr}
+  .insp-section{padding:40px 24px}
+  .anchor-nav-inner{overflow-x:auto;padding:0 24px}
+  .grey-footer-inner{grid-template-columns:1fr;padding:0}
+  .grey-footer{padding:40px 24px}
+  .footer-red-inner{grid-template-columns:1fr}
+  .footer-red{padding:40px 24px 20px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="wf"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feComposite in="d" in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="index.html"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" class="nav-logo-img"></a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <a href="bestemmingen.html" class="nav-link">Bestemmingen <span class="arrow">▾</span></a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown-col"><h4>Azië</h4><a href="cambodja.html">Cambodja</a><a href="china.html">China</a><a href="georgie.html">Georgië</a><a href="india.html">India</a><a href="indonesie.html">Indonesië</a><a href="japan.html">Japan</a><a href="maleisie.html">Maleisië</a></div>
+        <div class="nav-dropdown-col"><h4 style="visibility:hidden">Azië</h4><a href="srilanka.html">Sri Lanka</a><a href="taiwan.html">Taiwan</a><a href="thailand.html">Thailand</a><a href="turkije.html">Turkije</a><a href="vietnam.html">Vietnam</a><a href="zuidkorea.html">Zuid-Korea</a></div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col"><h4>Midden-Oosten</h4><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="jordanie.html">Jordanië</a><a href="oman.html">Oman</a></div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap">
+      <button class="nav-link red">Inspiratie <span class="arrow">▾</span></button>
+      <div class="nav-dropdown" style="min-width:420px;padding:20px 24px 16px">
+        <div class="nav-dropdown-col">
+          <h4>Inspiratie</h4>
+          <a href="reiswijzer.html">Dimsum Reiswijzer</a>
+          <a href="inspiratie.html#reisblogs">Reisblogs</a>
+          <a href="inspiratie.html#schoolvakanties">Schoolvakanties</a>
+          <a href="inspiratie.html#ervaringen">Ervaringen van onze reizigers</a>
+          <a href="inspiratie.html#inspiratiedagen">Inspiratiedagen en beurzen</a>
+        </div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col">
+          <h4>Leeftijden</h4>
+          <a href="leeftijden.html#4-11">4-11 jaar</a>
+          <a href="leeftijden.html#12plus">12+ jaar</a>
+          <a href="leeftijden.html#alle">Alle leeftijden</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap">
+      <a href="#" class="nav-link">Over Dimsum <span class="arrow">▾</span></a>
+      <div class="nav-dropdown" style="min-width:220px;padding:20px 24px 16px">
+        <div class="nav-dropdown-col">
+          <a href="wie-zijn-wij.html">Wie zijn wij</a>
+          <a href="werkwijze.html">Onze werkwijze</a>
+          
+          <a href="duurzaam-reizen.html">Duurzaam reizen</a><a href="zeker-op-reis.html">Zeker op reis</a>
+        </div>
+      </div>
+    </div>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div class="nav-cta-wrap">
+      <button class="nav-cta" onclick="window.location='reisplan.html'">Ons Reisplan</button>
+    </div>
+  </div>
+  <a href="tel:+31302300847" class="nav-phone-btn" id="nav-phone-btn">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+    +31 (0)30 – 2300847
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-breadcrumb"><a href="index.html">Home</a> › Inspiratie</div>
+    <h1 class="hero-title">Inspiratie voor jullie familiereis</h1>
+    <p class="hero-subtitle">Verhalen, tips en praktische informatie voor het plannen van de perfecte familiereis naar Azië en het Midden-Oosten.</p>
+  </div>
+  <div class="hero-wave"><svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,55 C240,70 480,40 720,55 C960,70 1200,40 1440,55 L1440,80 L0,80 Z" fill="white"/></svg></div>
+</section>
+
+<!-- ANCHOR NAV -->
+<div class="anchor-nav">
+  <div class="anchor-nav-inner">
+    <a href="#reisblogs" class="anchor-nav-link">Reisblogs</a>
+    <a href="#schoolvakanties" class="anchor-nav-link">Schoolvakanties</a>
+    <a href="#ervaringen" class="anchor-nav-link">Ervaringen</a>
+    <a href="#inspiratiedagen" class="anchor-nav-link">Inspiratiedagen & beurzen</a>
+    <a href="reiswijzer.html" class="anchor-nav-link">Reiswijzer</a>
+  </div>
+</div>
+
+<!-- REISBLOGS -->
+<section id="reisblogs" class="insp-section">
+  <div class="insp-section-label">Reisblogs</div>
+  <h2>Verhalen van onderweg</h2>
+  <div class="divider"></div>
+  <p class="insp-section-sub">Onze reisspecialisten en reizigers delen hun ervaringen. Laat je inspireren door echte verhalen van gezinnen die de wereld hebben ontdekt.</p>
+
+  <div class="blog-grid">
+    <a href="https://www.dim-sum.nl/blog/treinreis-sri-lanka" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/TREINSRI.jpg') center/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Sri Lanka · Mei 2024 · 5 min leestijd</div>
+        <div class="blog-card-title">Treinreis Sri Lanka: een magische rit van Nuwara Eliya naar Ella</div>
+        <p class="blog-card-desc">Beleef de avontuurlijke treinreis van Nuwara Eliya naar Ella. Geniet van de spectaculaire uitzichten, tunnels en lokale lekkernijen met je kinderen...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog/wat-te-doen-in-japan-met-kinderen" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/POPJAPAN.jpg') center 30%/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Japan · 4 min leestijd</div>
+        <div class="blog-card-title">Wat te doen in Japan met kinderen?</div>
+        <p class="blog-card-desc">Een 2 weken durende familiereis door Japan, met tips en plekken die perfect zijn om samen met je kinderen te ontdekken...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog/op-avontuur-in-sri-lanka" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/FANTJE.jpg') center/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Sri Lanka · Mei 2024 · 3 min leestijd</div>
+        <div class="blog-card-title">Op avontuur in Sri Lanka: jeepsafari en dierenspotten</div>
+        <p class="blog-card-desc">Op avontuur zoals Freek Vonk in het Yala National Park. Wij maakten een jeepsafari georganiseerd door Dimsum Reizen...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog/familiereis-japan" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/TWEEJAPAN.jpg') center/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Japan · 4 min leestijd</div>
+        <div class="blog-card-title">Familiereis Japan: ontdek Japan met kinderen</div>
+        <p class="blog-card-desc">14-daagse familiereis door Japan langs hoogtepunten, verborgen plekjes en leuke gezinsuitstapjes voor het hele gezin...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog/familiereis/door/Sri-Lanka" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/ADAMSPEAK.webp') center/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Sri Lanka · 5 min leestijd</div>
+        <div class="blog-card-title">Sri Lanka: de perfecte familiebestemming</div>
+        <p class="blog-card-desc">De ideale bestemming voor een vakantie met het hele gezin. Een prachtig eiland vol natuur, cultuur en mooie stranden...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog/thailand-met-kinderen-de-leuke-plekken-activiteiten-en-tips-voor-gezinnen" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/FAMILIEREISTHAILANDENCAMBODJA.webp') center/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Thailand · 6 min leestijd</div>
+        <div class="blog-card-title">Thailand met kinderen: de leukste plekken & tips</div>
+        <p class="blog-card-desc">Op reis naar Thailand met kinderen? Ontdek de leukste plekken, kindvriendelijke activiteiten en de beste reistijd...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog/indonesie-bali-activiteiten-met-kinderen" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/BALIKOKEN.jpg') center/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Indonesië · 4 min leestijd</div>
+        <div class="blog-card-title">De leukste activiteiten met kinderen in Bali, Gili en Lombok</div>
+        <p class="blog-card-desc">Op reis met je gezin door Indonesië. Ontdek de leukste activiteiten met kinderen in Bali, Gili en Lombok...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog/indonesi%C3%AB-leukste-route-met-kinderen" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/BALILOMBOKK.webp') center/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Indonesië · 4 min leestijd</div>
+        <div class="blog-card-title">De leukste route met het gezin door Bali, Gili en Lombok</div>
+        <p class="blog-card-desc">Een onvergetelijke route met het gezin door Bali, Gili en Lombok. Inclusief de mooiste tussenstops voor families...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog/familiereizen-indonesie-met-kinderen" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/JAVABALI.webp') center/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Indonesië · 5 min leestijd</div>
+        <div class="blog-card-title">Familievakantie Indonesië: alle reizen en mogelijkheden</div>
+        <p class="blog-card-desc">Ontdek alle mogelijkheden voor een familievakantie in Indonesië: van Bali en Lombok tot Sulawesi en de Sunda-eilanden...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog/bijzondere-familiereis-azie-zomervakantie" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/FIETSENBALI.jpg') center/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Azië · 3 min leestijd</div>
+        <div class="blog-card-title">Bijzondere familiereis Azië in de zomer op maat</div>
+        <p class="blog-card-desc">Inspiratie voor een bijzondere familiereis in Azië deze zomer. Kleinschalig, avontuurlijk en volledig op maat...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog/china-met-kinderen" target="_blank" class="blog-card">
+      <div class="blog-card-img" style="background:url('./images/CHINESEMUUR.webp') center/cover no-repeat"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">China · video</div>
+        <div class="blog-card-title">Familiereis door China: opa en oma gaan ook mee</div>
+        <p class="blog-card-desc">Zelf ervaren hoe het is om met kinderen door China te reizen? Bekijk de filmpjes van een gezin dat met opa en oma op pad ging...</p>
+        <span class="blog-card-link">Lees meer →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/blog" target="_blank" class="blog-card blog-card-cta">
+      <div class="blog-card-img"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">Meer inspiratie</div>
+        <div class="blog-card-title">Benieuwd naar meer reisverhalen?</div>
+        <p class="blog-card-desc">Op onze hoofdblog delen we ook verhalen over al onze andere bestemmingen, van Bhutan tot Centraal-Azië. Een schat aan inspiratie voor de avontuurlijke reiziger...</p>
+        <span class="blog-card-link">Naar het volledige archief →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- SCHOOLVAKANTIES -->
+<div style="background:white">
+<section id="schoolvakanties" class="insp-section" style="background:white;max-width:1400px;margin:0 auto">
+  <div class="insp-section-label">Schoolvakanties</div>
+  <h2>Reizen in de schoolvakantie</h2>
+  <div class="divider"></div>
+  <p class="insp-section-sub">Welke bestemming past het best bij welke vakantieperiode? De duur van je vakantie, de vluchttijd en het klimaat spelen allemaal een rol. Hieronder lees je per vakantie wat goed werkt en welke bestemmingen wij daarvoor aanraden.</p>
+
+  <div class="vakantie-blok">
+    <div class="vakantie-img" style="background:url('./images/FAMJAPAN.webp') center/cover no-repeat"></div>
+    <div class="vakantie-text">
+      <div class="vakantie-tag">Zomervakantie</div>
+      <h3>Juli – augustus</h3>
+      <div class="vakantie-period">Ca. 6 weken vrij</div>
+      <p>De zomervakantie is de langste schoolvakantie van het jaar, en dat maakt het de ideale periode voor een verre, uitgebreide rondreis. Bestemmingen met een langere vluchttijd of een groter tijdsverschil zijn in deze periode goed te combineren met een reisduur van 14 dagen of meer, zodat er voldoende tijd is om te acclimatiseren en het land écht te ontdekken. Let wel op: de zomer is traditioneel onze drukste periode, dus boek je reis op tijd om zeker te zijn van plek bij de hotels van jouw keuze.</p>
+      <div class="vakantie-bestemmingen-label">Onze suggesties voor deze periode:</div>
+      <div class="vakantie-bestemmingen">
+        <a href="japan.html">Japan</a>
+        <a href="indonesie.html">Indonesië</a>
+        <a href="china.html">China</a>
+        <a href="india.html">India</a>
+        <a href="vietnam.html">Vietnam</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vakantie-blok reverse">
+    <div class="vakantie-img" style="background:url('./images/HEADERGEORGIA.jpg') center/cover no-repeat"></div>
+    <div class="vakantie-text">
+      <div class="vakantie-tag">Herfstvakantie</div>
+      <h3>Oktober</h3>
+      <div class="vakantie-period">Ca. 1 week vrij</div>
+      <p>Een week vrij is kort voor een verre reis, maar met de juiste bestemming hoeft dat geen probleem te zijn. Het Midden-Oosten ligt relatief dichtbij, met een vluchttijd van 5 tot 7 uur, waardoor je weinig reistijd verliest. De rondreizen duren doorgaans 10 tot 14 dagen — combineer de herfstvakantie daarom met een paar extra vrije dagen voor of na, en je kunt prima op pad.</p>
+      <div class="vakantie-bestemmingen-label">Onze suggesties voor deze periode:</div>
+      <div class="vakantie-bestemmingen">
+        <a href="egypte.html">Egypte</a>
+        <a href="jordanie.html">Jordanië</a>
+        <a href="emiraten.html">Emiraten</a>
+        <a href="turkije.html">Turkije</a>
+        <a href="georgie.html">Georgië</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vakantie-blok">
+    <div class="vakantie-img" style="background:url('./images/BESTEMMINGINDONESIA.webp') center/cover no-repeat"></div>
+    <div class="vakantie-text">
+      <div class="vakantie-tag">Kerstvakantie</div>
+      <h3>December – januari</h3>
+      <div class="vakantie-period">Ca. 2 weken vrij</div>
+      <p>De kerstvakantie is bij uitstek geschikt om de Nederlandse winterkou te ontvluchten en de feestdagen in de zon te vieren. Met twee weken vrij is er voldoende tijd voor een mooie rondreis, zonder dat de vluchttijd een belemmering vormt. Voor deze periode hebben we speciale Familie Kerstreizen samengesteld voor negen bestemmingen, afgestemd op het feest, het klimaat en de schoolvakantie.</p>
+      <div class="vakantie-bestemmingen-label">Onze suggesties voor deze periode:</div>
+      <div class="vakantie-bestemmingen">
+        <a href="thailand.html">Thailand</a>
+        <a href="srilanka.html">Sri Lanka</a>
+        <a href="indonesie.html">Indonesië (Bali)</a>
+        <a href="oman.html">Oman</a>
+        <a href="jordanie.html">Jordanië</a>
+        <a href="emiraten.html">Emiraten</a>
+        <a href="maleisie.html">Maleisië</a>
+        <a href="japan.html">Japan</a>
+        <a href="cambodja.html">Cambodja</a>
+        <a href="vietnam.html">Vietnam</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vakantie-blok reverse">
+    <div class="vakantie-img" style="background:url('./images/HEROEGYPT.avif') center/cover no-repeat"></div>
+    <div class="vakantie-text">
+      <div class="vakantie-tag">Voorjaarsvakantie</div>
+      <h3>Februari</h3>
+      <div class="vakantie-period">Ca. 1 week vrij</div>
+      <p>Net als de herfstvakantie is dit een korte vakantie van rond de week, waardoor een bestemming met een beperkte vluchttijd het meest praktisch is. Onze Zuid-Oman Familiereis is met 8 dagen specifiek geschikt voor deze periode; de overige reizen in dit rijtje duren 10 tot 14 dagen, wat goed te combineren is met een verlengd weekend erbij. Het Midden-Oosten is in februari aangenaam warm zonder de hitte van de zomer.</p>
+      <div class="vakantie-bestemmingen-label">Onze suggesties voor deze periode:</div>
+      <div class="vakantie-bestemmingen">
+        <a href="egypte.html">Egypte</a>
+        <a href="emiraten.html">Emiraten</a>
+        <a href="jordanie.html">Jordanië</a>
+        <a href="oman.html">Oman</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vakantie-blok">
+    <div class="vakantie-img" style="background:url('./images/BESTEMMINGSRILANKA.webp') center/cover no-repeat"></div>
+    <div class="vakantie-text">
+      <div class="vakantie-tag">Meivakantie</div>
+      <h3>April – mei</h3>
+      <div class="vakantie-period">Ca. 1 tot 2 weken vrij</div>
+      <p>De meivakantie is vaak iets langer dan de andere korte schoolvakanties, zeker wanneer scholen er een extra week aan vastplakken. Toch zijn de meeste van onze Aziatische rondreizen, met een reisduur van 14 tot 22 dagen, eigenlijk net iets te lang voor een gemiddelde meivakantie van één of twee weken. Heb je die extra week erbij, dan is een kortere route goed te overwegen — of bekijk samen met onze specialist of een deel van de reis ingekort kan worden. Japan is in deze periode bovendien op zijn allermooist door de kersenbloesem.</p>
+      <div class="vakantie-bestemmingen-label">Onze suggesties voor deze periode:</div>
+      <div class="vakantie-bestemmingen">
+        <a href="japan.html">Japan</a>
+        <a href="thailand.html">Thailand</a>
+        <a href="vietnam.html">Vietnam</a>
+        <a href="srilanka.html">Sri Lanka</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+</div>
+
+<!-- ERVARINGEN -->
+<section id="ervaringen" class="insp-section">
+  <div class="insp-section-label">Ervaringen</div>
+  <h2>Wat onze reizigers zeggen</h2>
+  <div class="divider"></div>
+  <p class="insp-section-sub">Niets overtuigt meer dan het verhaal van een ander gezin dat al gereisd heeft. Hieronder lees je enkele echte ervaringen van Dimsum-reizigers die met hun kinderen op pad zijn geweest.</p>
+  <div class="ervaringen-grid">
+    <div class="ervaring-card">
+      <div class="ervaring-stars">★★★★★</div>
+      <p class="ervaring-text">Drie weken Sri Lanka en we hebben alles gezien en gedaan! Tijdens een overnachting op een boerderij deden onze kinderen mee aan een potje cricket met de kinderen uit het dorp. Aan het einde van de reis aten we zelfs bij onze gids thuis, samen met zijn hele familie.</p>
+      <div class="ervaring-meta">
+        <div class="ervaring-name">Reizigersfamilie</div>
+        <div class="ervaring-dest">Sri Lanka, 3 weken</div>
+      </div>
+    </div>
+    <div class="ervaring-card">
+      <div class="ervaring-stars">★★★★★</div>
+      <p class="ervaring-text">Na 14 jaar wachten konden we eindelijk onze droomreis naar Japan maken. De route was prachtig en de begeleiding zeer behulpzaam. Door deze reis hebben we de horizon van onze kinderen flink kunnen verbreden.</p>
+      <div class="ervaring-meta">
+        <div class="ervaring-name">Reiziger met gezin</div>
+        <div class="ervaring-dest">Japan, familiereis</div>
+      </div>
+    </div>
+    <div class="ervaring-card">
+      <div class="ervaring-stars">★★★★★</div>
+      <p class="ervaring-text">Met ons gezin van vijf hebben we China ontdekt, inclusief een pittige hike van 5 tot 6 uur op de Chinese Muur. Onze gids had ontzettend veel geduld met de Nederlanders en maakte overal foto's van ons gezin onderweg.</p>
+      <div class="ervaring-meta">
+        <div class="ervaring-name">Gezin van vijf</div>
+        <div class="ervaring-dest">China, familiereis</div>
+      </div>
+    </div>
+    <div class="ervaring-card">
+      <div class="ervaring-stars">★★★★★</div>
+      <p class="ervaring-text">Inmiddels voor de tweede keer met Dimsum op reis als gezin: deze keer 28 dagen door Java, Flores en Bali. Elke dag stonden de juiste tours, transfers en gidsen voor ons gepland — alles liep op rolletjes.</p>
+      <div class="ervaring-meta">
+        <div class="ervaring-name">Terugkerende reizigersfamilie</div>
+        <div class="ervaring-dest">Indonesië, 28 dagen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSPIRATIEDAGEN -->
+<div style="background:white">
+<section id="inspiratiedagen" class="insp-section" style="background:white;max-width:1400px;margin:0 auto">
+  <div class="insp-section-label">Inspiratiedagen & beurzen</div>
+  <h2>Kom ons ontmoeten</h2>
+  <div class="divider"></div>
+  <p class="insp-section-sub">Persoonlijk advies is onze kracht. Ontmoet ons op een van de reisbeurzen waar we in 2026 aanwezig zijn, en stel al je vragen over een familiereis face-to-face!</p>
+  <div class="beurs-grid">
+    <a href="https://www.dim-sum.nl/over-ons/beurzen-en-zo" target="_blank" class="beurs-card">
+      <div class="beurs-card-img" style="background:url('./images/BEURS2.jpeg') center 35%/cover no-repeat">
+        <div class="beurs-date"><div class="beurs-date-day">3-4</div><div class="beurs-date-month">Jan</div></div>
+        <div class="beurs-card-citytag">Amsterdam</div>
+      </div>
+      <div class="beurs-info">
+        <div class="beurs-info-tag">Beurs</div>
+        <h3>Vakantiebeurs Amsterdam</h3>
+        <p>Vind ons in de Beurs van Berlage met presentaties over o.a. Japan & Zuid-Korea en Maleisië.</p>
+        <span class="beurs-info-link">Bekijk het programma →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/over-ons/beurzen-en-zo" target="_blank" class="beurs-card">
+      <div class="beurs-card-img" style="background:url('./images/BEURS4.png') center 55%/cover no-repeat">
+        <div class="beurs-date"><div class="beurs-date-day">9-11</div><div class="beurs-date-month">Jan</div></div>
+        <div class="beurs-card-citytag">Utrecht</div>
+      </div>
+      <div class="beurs-info">
+        <div class="beurs-info-tag">Beurs</div>
+        <h3>Vakantiebeurs Utrecht</h3>
+        <p>Kom langs bij onze Maleisië- en Oman-stand. Christel presenteert in het Japan Paviljoen.</p>
+        <span class="beurs-info-link">Bekijk het programma →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/over-ons/beurzen-en-zo" target="_blank" class="beurs-card">
+      <div class="beurs-card-img" style="background:url('./images/BEURS3.jpeg') center/cover no-repeat">
+        <div class="beurs-date"><div class="beurs-date-day">3-4</div><div class="beurs-date-month">Okt</div></div>
+        <div class="beurs-card-citytag">Mechelen</div>
+      </div>
+      <div class="beurs-info">
+        <div class="beurs-info-tag">Beurs</div>
+        <h3>Verre Reizen Event Mechelen</h3>
+        <p>Wij zijn van de partij in de Nekkerhal. Kom gezellig langs en bespreek je droomreis met ons.</p>
+        <span class="beurs-info-link">Bekijk het programma →</span>
+      </div>
+    </a>
+    <a href="https://www.dim-sum.nl/over-ons/beurzen-en-zo" target="_blank" class="beurs-card">
+      <div class="beurs-card-img" style="background:url('./images/BEURS1.webp') center 40%/cover no-repeat">
+        <div class="beurs-date"><div class="beurs-date-day">10-11</div><div class="beurs-date-month">Okt</div></div>
+        <div class="beurs-card-citytag">Gorinchem</div>
+      </div>
+      <div class="beurs-info">
+        <div class="beurs-info-tag">Beurs</div>
+        <h3>Verre Reizen Event Gorinchem</h3>
+        <p>Ook in de Evenementenhal Gorinchem staan we klaar voor persoonlijk advies op maat.</p>
+        <span class="beurs-info-link">Bekijk het programma →</span>
+      </div>
+    </a>
+  </div>
+  <div class="beurs-cta-strip">
+    <div class="beurs-cta-strip-text"><strong>Gratis naar de beurs?</strong>We geven voor sommige beurzen graag tickets weg aan onze relaties!</div>
+    <a href="mailto:info@dim-sum.nl">Vraag een gratis ticket aan →</a>
+  </div>
+</section>
+</div>
+
+<!-- REISWIJZER CTA -->
+<section class="reiswijzer-cta">
+  <div class="reiswijzer-cta-inner">
+    <h3>Nog niet zeker welke bestemming bij jullie past?</h3>
+    <p>Beantwoord een paar korte vragen over jullie gezin en reiswensen, en ontdek welke bestemming het beste bij jullie past.</p>
+    <a href="reiswijzer.html" class="reiswijzer-cta-btn">Start de Dimsum Reiswijzer →</a>
+  </div>
+</section>
+
+<!-- GREY FOOTER -->
+<section class="grey-footer">
+  <div class="grey-footer-inner">
+    <div class="grey-newsletter">
+      <h3>Ontvang onze nieuwsbrief</h3>
+      <p class="label">Uw email-adres:</p>
+      <input type="email" placeholder="Uw email-adres">
+      <label><input type="checkbox"> Ik ga akkoord met het gebruik van mijn e-mail adres, zodat ik de nieuwsbrief van Dimsum Reizen kan ontvangen.</label>
+      <button class="grey-btn-red">Inschrijven</button>
+    </div>
+    <div class="grey-cookies">
+      <h3>Cookies en privacy</h3>
+      <p>De website van Dimsum Reizen maakt gebruik van cookies. Deze cookies onderscheiden we in de categorieën functionele, analytische, advertentie en Social Media Cookies.</p>
+      <a href="https://www.dim-sum.nl/over-ons/cookiebeleid" target="_blank">Cookiebeleid Dimsum Reizen</a>
+      <a href="https://www.dim-sum.nl/over-ons/privacy-beleid" target="_blank">Privacy policy</a>
+    </div>
+    <div class="grey-social">
+      <h3>Social media</h3>
+      <div class="grey-social-icons">
+        <a href="https://www.facebook.com/dimsumreizen/" target="_blank" class="grey-icon-link"><img src="./images/FB.png" alt="Facebook" class="grey-icon-img"></a>
+        <a href="https://www.flickr.com/photos/dimsumreizen/albums/" target="_blank" class="grey-icon-link"><img src="./images/FLICKR.png" alt="Flickr" class="grey-icon-img"></a>
+        <a href="https://www.instagram.com/dimsumreizen" target="_blank" class="grey-icon-link"><img src="./images/INSTA.png" alt="Instagram" class="grey-icon-img"></a>
+        <a href="https://www.youtube.com/channel/UCAIsAiCnMesf09V9-vNQwxg" target="_blank" class="grey-icon-link"><img src="./images/YT.png" alt="YouTube" class="grey-icon-img"></a>
+      </div>
+    </div>
+  </div>
+  <div class="green-element"><img src="./images/GROENELEMENT.webp" alt="" class="green-element-img"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-red">
+  <div class="footer-red-inner">
+    <div>
+      <h3>Alle Dimsum bestemmingen</h3>
+      <div class="footer-destinations">
+        <div><a href="cambodja.html">Cambodja</a><a href="china.html">China</a><a href="georgie.html">Georgië</a><a href="india.html">India</a><a href="indonesie.html">Indonesië</a><a href="japan.html">Japan</a></div>
+        <div><a href="maleisie.html">Maleisië</a><a href="srilanka.html">Sri Lanka</a><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="jordanie.html">Jordanië</a><a href="oman.html">Oman</a></div>
+      </div>
+    </div>
+    <div>
+      <h3>Certificeringen</h3>
+      <div class="footer-certs">
+        <div class="footer-cert"><img src="./images/SGR.png" alt="SGR"></div>
+        <div class="footer-cert"><img src="./images/SGRZ.jpg" alt="SGRZ"></div>
+        <div class="footer-cert"><img src="./images/ANVR.webp" alt="ANVR"></div>
+        <div class="footer-cert"><img src="./images/CALAMITEITENFONDS.png" alt="Calamiteitenfonds"></div>
+        <div class="footer-cert"><img src="./images/TREESFORALL.webp" alt="Trees for All"></div>
+        <div class="footer-cert"><img src="./images/DEMAATWERK.png" alt="De Maatwerk Specialisten"></div>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p><strong>Dimsum Reizen</strong></p>
+      <p>Minrebroederstraat 5</p>
+      <p>3512 GS Utrecht</p>
+      <div class="email">✉ info@dim-sum.nl</div>
+      <a href="#" class="footer-phone">📞 +31 (0)30 - 2300847</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© Dimsum Reizen - Privacy policy</div>
+</footer>
+
+<script>
+function positionPhoneBtn() {
+  const wrap = document.querySelector('.nav-cta-wrap');
+  const btn = document.getElementById('nav-phone-btn');
+  if (!wrap || !btn) return;
+  const r = wrap.getBoundingClientRect();
+  const btnWidth = btn.offsetWidth;
+  const rightEdge = Math.min(r.right, window.innerWidth - 40);
+  btn.style.left = (rightEdge - btnWidth) + 'px';
+  btn.style.opacity = '1';
+}
+window.addEventListener('resize', positionPhoneBtn);
+document.addEventListener('DOMContentLoaded', positionPhoneBtn);
+
+document.querySelectorAll('.anchor-nav-link[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      const offset = 36 + 44;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+window.addEventListener('scroll', function() {
+  const sections = ['reisblogs','schoolvakanties','ervaringen','inspiratiedagen'];
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 120) current = id;
+  });
+  document.querySelectorAll('.anchor-nav-link').forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>

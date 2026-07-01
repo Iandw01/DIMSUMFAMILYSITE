@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimsum Family — Familiereizen naar Azië & Midden-Oosten</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C8321E;--dark-red:#A52714;--cream:#F5F0EB;--dark:#635E5A;--muted:#6B6560;--light-muted:#8A8580;--border:#E8E3DE}
+body{font-family:'Montserrat',sans-serif;color:var(--dark);background:var(--cream);overflow-x:hidden;font-size:13px}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;padding:0 40px;height:36px;background:white;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nav-logo{flex-shrink:0;display:flex;align-items:center;position:relative;z-index:101}
+.nav-logo-img{height:80px;width:auto;border-radius:0 0 10px 10px;position:relative;top:20px}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-link{font-size:12px;font-weight:600;color:var(--dark);cursor:pointer;padding:0 14px;transition:all .2s;background:none;border:none;font-family:inherit;height:36px;display:flex;align-items:center}
+.nav-link:hover{background:var(--red);color:white !important}
+.nav-link:hover .arrow{color:white}
+.nav-link.red{color:var(--dark)}
+.nav-link .arrow{font-size:10px;margin-left:3px}
+.nav-dropdown-wrap{position:relative}
+.nav-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:white;border-radius:0;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:28px 30px 20px;min-width:480px;margin-top:0;z-index:200;display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.nav-dropdown-wrap:hover .nav-dropdown{opacity:1;visibility:visible;pointer-events:auto}
+.nav-dropdown-col{flex:1;display:flex;flex-direction:column;align-self:flex-start}
+.nav-dropdown-col h4{font-weight:800;font-size:12px;margin-bottom:6px;color:var(--dark);line-height:1}
+.nav-dropdown-col a{display:block;font-size:11px;color:var(--muted);padding:3px 0;transition:color .2s;font-weight:400}
+.nav-dropdown-col a:hover{color:var(--red)}
+.nav-dropdown-divider{width:1px;background:var(--border);margin:0 28px}
+
+
+.nav-cta{background:var(--red);color:white;border:none;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;transition:background .2s}
+.nav-cta:hover{background:var(--dark-red)}
+.nav-cta-wrap{position:relative}
+.nav-phone-btn{position:fixed;top:36px;background:#4A8FD4;color:white;border:none;padding:9px 20px;border-radius:0 0 8px 8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;text-decoration:none;transition:background .2s;z-index:99;opacity:0}
+.nav-phone-btn:hover{background:#3a7bbf}
+.nav-phone-btn svg{width:14px;height:14px;fill:white;flex-shrink:0}
+
+
+.hero-search{position:absolute;bottom:12px;left:max(40px,calc(50% - 660px));z-index:10;background:white;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.18);padding:14px 20px;display:flex;align-items:flex-end;gap:10px;width:calc(100% - 440px);max-width:780px}
+.hero-search-field{display:flex;flex-direction:column;gap:6px;flex:1}
+.hero-search-label{font-size:10px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.5px}
+.hero-search-select{border:1.5px solid var(--border);border-radius:6px;padding:8px 12px;font-size:12px;font-family:inherit;color:var(--dark);background:white;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23635E5A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;transition:border-color .2s}
+.custom-select-wrap{position:relative;flex:1}
+.custom-select-trigger{border:1.5px solid var(--border);border-radius:6px;padding:8px 32px 8px 12px;font-size:12px;font-family:inherit;color:var(--dark);background:white;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;transition:border-color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.custom-select-trigger:hover,.custom-select-trigger.open{border-color:var(--red)}
+.custom-select-trigger svg{flex-shrink:0;margin-left:8px;transition:transform .2s}
+.custom-select-trigger.open svg{transform:rotate(180deg)}
+.custom-select-dropdown{position:absolute;top:calc(100% + 4px);left:0;right:0;background:white;border:1.5px solid var(--border);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:200;max-height:280px;overflow-y:auto;display:none}
+.custom-select-dropdown.open{display:block}
+.custom-select-group{padding:6px 0 2px;border-top:1px solid var(--border)}
+.custom-select-group:first-child{border-top:none}
+.custom-select-group-label{padding:4px 14px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.custom-select-option{padding:8px 14px;font-size:13px;color:var(--dark);cursor:pointer;transition:background .15s}
+.custom-select-option:hover{background:var(--cream)}
+.custom-select-option.selected{color:var(--red);font-weight:600}
+.hero-search-select:focus{outline:none;border-color:var(--red)}
+.hero-search-btn{background:var(--red);color:white;border:none;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s;white-space:nowrap;height:36px}
+.hero-search-btn:hover{background:var(--dark-red)}
+
+/* HERO */
+.hero{min-height:75vh;position:relative;overflow:visible;margin-top:0}
+.hero-bg{position:absolute;inset:0;background:url('./images/HEROKIDSVARENS.webp') center 64%/cover no-repeat;overflow:hidden}
+.hero-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.45) 0%,rgba(0,0,0,.2) 45%,transparent 70%)}
+.hero-bg::after{content:'';position:absolute;bottom:0;left:0;right:0;height:150px;background:linear-gradient(to top,rgba(0,0,0,.25),transparent)}
+.hero-content{position:relative;z-index:2;padding:130px 40px 120px;max-width:1400px;margin:0 auto}
+.hero-title{font-weight:900;font-size:clamp(28px,4vw,42px);color:white;line-height:1.05;margin-bottom:20px;text-shadow:1px 1px 6px rgba(0,0,0,.4),0 0 20px rgba(0,0,0,.15);max-width:500px}
+.hero-subtitle{font-size:14px;color:rgba(255,255,255,.95);line-height:1.6;margin-bottom:32px;max-width:420px;font-weight:700;text-shadow:1px 1px 5px rgba(0,0,0,.35),0 0 15px rgba(0,0,0,.1)}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn-red{background:var(--red);color:white;border:none;padding:11px 22px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;display:inline-block}
+.btn-red:hover{background:var(--dark-red)}
+.btn-outline{background:rgba(0,0,0,.25);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:white;border:2px solid rgba(255,255,255,.4);padding:11px 22px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;display:inline-block;text-shadow:0 1px 4px rgba(0,0,0,.15)}
+.btn-outline:hover{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.7)}
+.hero-photo-float{position:absolute;right:60px;bottom:-110px;z-index:5;width:320px;height:230px;background:#D4C5B0;border:10px solid white;border-radius:6px;box-shadow:0 16px 50px rgba(0,0,0,.2);transform:rotate(4deg);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--light-muted);font-size:13px}
+.hero-wave{position:absolute;bottom:0;left:0;right:0;z-index:4;line-height:0}
+.hero-certs{position:absolute;right:0;top:35%;transform:translateY(-50%);z-index:5;background:white;border-radius:10px 0 0 10px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:-2px 2px 8px rgba(0,0,0,.1)}
+.hero-cert-logo{width:30px;height:auto}
+.hero-wave svg{width:100%;height:60px}
+
+/* INTRO */
+.intro-section{padding:30px 40px 30px;max-width:1400px;margin:0 auto}
+.intro-section h2{font-weight:900;font-size:22px;margin-bottom:16px}
+.intro-section p{font-size:13px;color:var(--muted);line-height:1.7;max-width:700px}
+
+/* DIVIDER */
+.adventure-divider{max-width:1400px;margin:0 auto;padding:20px 40px 8px}
+.adventure-divider span{display:block;width:80px;height:2px;background:var(--red);opacity:.3;border-radius:2px}
+
+/* THREE CARDS */
+.three-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:20px 40px 20px;max-width:1400px;margin:0 auto}
+.three-card{border-radius:0;overflow:hidden;background:white;cursor:pointer;transition:transform .3s,box-shadow .3s;box-shadow:3px 4px 10px rgba(0,0,0,.08)}
+.three-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1)}
+.three-card-img{width:100%;height:340px;background:#8BA888;display:flex;align-items:center;justify-content:center;position:relative}
+.three-card-img-label{position:absolute;font-weight:900;font-size:22px;color:white;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.three-card-btn{display:block;width:100%;padding:12px;background:var(--red);color:white;font-size:13px;font-weight:700;text-align:center;border:none;cursor:pointer;font-family:inherit;transition:background .2s}
+.three-card-btn:hover{background:var(--dark-red)}
+
+/* POPULAR */
+.popular-section{padding:20px 40px 80px;max-width:1400px;margin:0 auto}
+.popular-section h2{font-weight:900;font-size:22px;margin-bottom:12px}
+.popular-section>p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:40px;max-width:600px}
+.popular-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.popular-card{background:white;border-radius:0;overflow:hidden;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;box-shadow:2px 3px 8px rgba(0,0,0,.06)}
+.popular-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.popular-card-img{width:100%;height:150px;background:#B8C4A8;position:relative;display:flex;align-items:center;justify-content:center;color:var(--light-muted);font-size:13px}
+
+
+.popular-card-suitcase{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;cursor:pointer;border:1.5px solid transparent;transition:all .2s}
+.popular-card-suitcase:hover{background:white;border-color:var(--red)}
+.popular-card-suitcase svg{width:14px;height:14px;fill:none;stroke:#635E5A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.popular-card-suitcase:hover svg{stroke:var(--red)}
+.popular-card-suitcase.suitcase-active{background:var(--red) !important;border-color:var(--red) !important}
+.popular-card-suitcase.suitcase-active svg{stroke:white !important}
+.popular-card-body{padding:10px 12px;flex:1;display:flex;flex-direction:column}
+.popular-card-tag{display:inline-block;background:var(--red);color:white;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 8px;border-radius:0;margin-bottom:6px;width:fit-content}
+.popular-card-title{font-weight:700;font-size:14px;color:var(--red);margin-bottom:4px;line-height:1.3}
+.popular-card-title a{color:var(--red);text-decoration:none;transition:all .2s}
+.popular-card-title a:hover{text-decoration:underline;color:var(--dark-red);cursor:pointer}
+.popular-card-desc{font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:8px;flex:1}
+.popular-card-meta{font-size:11px;color:var(--dark);margin-bottom:10px}
+.popular-card-meta li{margin-left:14px;margin-bottom:2px}
+.popular-card-cta{display:block;width:100%;padding:11px;background:white;color:var(--red);border:1.5px solid var(--red);border-radius:30px;font-size:13px;font-weight:600;text-align:center;cursor:pointer;font-family:inherit;transition:all .2s}
+.popular-card-cta:hover{background:var(--red);color:white}
+
+/* ADVICE */
+.advice-section{padding:30px 60px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.advice-photo{width:100%;height:320px;background:#C4B8A8;border:6px solid white;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.1);transform:rotate(-2deg);display:flex;align-items:center;justify-content:center;color:var(--light-muted);font-size:13px}
+.advice-content h2{font-weight:900;font-size:20px;margin-bottom:20px}
+.advice-content p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.advice-cta{margin-top:12px}
+
+/* BENEFITS */
+.benefits-section{padding:10px 60px 40px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.benefits-content h2{font-weight:900;font-size:20px;margin-bottom:20px}
+.benefits-list{list-style:none;margin-bottom:24px}
+.benefits-list li{font-size:13px;color:var(--dark);padding:6px 0;display:flex;align-items:center;gap:10px}
+.benefits-list li .check{width:18px;height:18px;min-width:18px;background:var(--red);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:700;line-height:1}
+.benefits-text{font-size:13px;color:var(--muted);line-height:1.7}
+.benefits-photo{width:100%;height:280px;background:#C4B8A8;border:6px solid white;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.1);transform:rotate(2deg);display:flex;align-items:center;justify-content:center;color:var(--light-muted);font-size:13px;margin-top:40px}
+.benefits-destinations{font-size:14px;color:var(--muted);line-height:1.7;margin-top:24px;grid-column:1/-1}
+
+/* TRUSTPILOT */
+.trustpilot-section{padding:30px 0;max-width:100%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:white}
+.tp-row{display:flex;align-items:center;justify-content:center;gap:24px;max-width:1000px;margin:0 auto;padding:0 40px}
+.tp-score{flex-shrink:0;text-align:center;min-width:140px;color:var(--dark);display:flex;flex-direction:column;align-items:center}
+.tp-score-label{font-weight:700;font-size:16px;margin-bottom:4px;font-style:italic;color:var(--dark)}
+.tp-stars-big{display:inline-flex;gap:2px;margin-bottom:4px}
+.tp-star-block{background:#00B67A;color:white;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tp-count{font-size:11px;color:var(--light-muted);margin-top:2px}
+.tp-count a{color:var(--dark);text-decoration:underline}
+.tp-brand{font-size:14px;color:var(--dark);font-weight:700;margin-top:4px}
+.tp-brand .tp-brand-star{color:#00B67A;font-size:16px}
+.tp-reviews-row{display:flex;gap:20px;flex:1}
+.tp-review{flex:1}
+.tp-review-stars{display:inline-flex;gap:1px;margin-bottom:5px}
+.tp-review-star{background:#00B67A;color:white;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px}
+.tp-review-verified{color:#00B67A;font-size:9px;margin-left:4px;font-weight:600}
+.tp-review-title{font-weight:700;font-size:11px;margin-bottom:2px;color:var(--dark)}
+.tp-review-text{font-size:10px;color:var(--muted);line-height:1.4;margin-bottom:4px}
+.tp-review-author{font-size:9px;color:var(--light-muted)}
+.tp-arrow{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--muted);transition:all .2s}
+.tp-arrow:hover{border-color:var(--dark);color:var(--dark)}
+.tp-note{font-size:10px;color:var(--light-muted);margin-top:8px;text-align:center}
+
+/* GREY FOOTER */
+.grey-footer{background:#E8E3DE;padding:50px 60px 50px;position:relative;overflow:hidden}
+.grey-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px}
+.grey-footer h3{font-weight:800;font-size:13px;margin-bottom:10px;color:var(--dark)}
+.grey-newsletter .label{font-size:11px;color:var(--dark);margin-bottom:6px}
+.grey-newsletter input[type="email"]{width:100%;padding:10px 14px;border:1px solid #ccc;border-radius:0;font-family:inherit;font-size:11px;margin-bottom:10px;background:white;outline:none}
+.grey-newsletter input[type="email"]:focus{border-color:var(--red)}
+.grey-newsletter label{font-size:10px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;cursor:pointer;line-height:1.5}
+.grey-newsletter input[type="checkbox"]{width:14px;height:14px;margin-top:2px;flex-shrink:0}
+.grey-btn-red{background:var(--red);color:white;border:none;padding:10px 24px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+.grey-btn-red:hover{background:var(--dark-red)}
+.grey-cookies p{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.grey-cookies a{color:var(--red);font-weight:700;font-size:11px;display:block;margin-bottom:4px}
+.grey-cookies a:hover{text-decoration:underline}
+.grey-social-icons{display:flex;gap:8px;margin-top:4px}
+.grey-icon-link{display:block;width:32px;height:32px;border-radius:6px;overflow:hidden;transition:opacity .2s}
+.grey-icon-link:hover{opacity:.8}
+.grey-icon-img{width:100%;height:100%;object-fit:cover}
+.green-element{position:absolute;bottom:0;right:0;width:200px;height:200px;pointer-events:none}
+.green-element-img{width:100%;height:100%;object-fit:contain;object-position:bottom right}
+
+/* FOOTER */
+.footer-red{background:var(--red);color:white;padding:60px 60px 20px}
+.footer-red-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
+.footer-red h3{font-weight:800;font-size:13px;margin-bottom:14px;color:white}
+.footer-destinations{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 32px}
+.footer-destinations a{display:block;font-size:11px;color:rgba(255,255,255,.8);padding:4px 0;transition:color .2s}
+.footer-destinations a:hover{color:white}
+.footer-certs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.footer-cert{background:white;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;width:60px;height:60px}
+.footer-cert img{max-width:100%;max-height:100%;object-fit:contain}
+.footer-maatwerk{display:block;width:100%;padding:10px;border:2px solid white;border-radius:8px;background:transparent;color:white;font-size:13px;font-weight:600;text-align:center;cursor:pointer;font-family:inherit;margin-top:12px;transition:background .2s}
+.footer-maatwerk:hover{background:rgba(255,255,255,.1)}
+.footer-contact p{font-size:11px;color:rgba(255,255,255,.9);line-height:1.7;margin-bottom:4px}
+.footer-contact .email{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:white}
+.footer-phone{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 18px;border:2px solid white;border-radius:30px;color:white;font-size:11px;font-weight:600;cursor:pointer;transition:background .2s}
+.footer-phone:hover{background:rgba(255,255,255,.1)}
+.footer-social-row{display:flex;gap:10px;margin-top:20px}
+.footer-social-circle{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
+.footer-social-circle:hover{background:rgba(255,255,255,.25)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 0;margin-top:40px;border-top:1px solid rgba(255,255,255,.2);text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.popular-grid{grid-template-columns:repeat(2,1fr)}.three-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.nav-right{display:none}.hero-content{padding:100px 24px 60px}.hero-photo-float{display:none}.three-cards{grid-template-columns:1fr;padding:24px}.popular-grid{grid-template-columns:1fr}.popular-section,.intro-section{padding:40px 24px}.advice-section{grid-template-columns:1fr;padding:40px 24px}.benefits-section{grid-template-columns:1fr;padding:40px 24px}.trustpilot-section{padding:40px 24px}.tp-reviews{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr;padding:40px 24px}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="#"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" class="nav-logo-img"></a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <a href="bestemmingen.html" class="nav-link red">Bestemmingen <span class="arrow">▾</span></a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown-col"><h4>Azië</h4><a href="cambodja.html">Cambodja</a><a href="china.html">China</a><a href="georgie.html">Georgië</a><a href="india.html">India</a><a href="indonesie.html">Indonesië</a><a href="japan.html">Japan</a><a href="maleisie.html">Maleisië</a></div>
+        <div class="nav-dropdown-col" style="margin-top:18px"><a href="srilanka.html">Sri Lanka</a><a href="taiwan.html">Taiwan</a><a href="thailand.html">Thailand</a><a href="turkije.html">Turkije</a><a href="vietnam.html">Vietnam</a><a href="zuidkorea.html">Zuid-Korea</a></div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col"><h4>Midden-Oosten</h4><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="jordanie.html">Jordanië</a><a href="oman.html">Oman</a></div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap">
+      <a href="inspiratie.html" class="nav-link">Inspiratie <span class="arrow">▾</span></a>
+      <div class="nav-dropdown" style="min-width:420px;padding:20px 24px 16px">
+        <div class="nav-dropdown-col">
+          <h4>Inspiratie</h4>
+          <a href="reiswijzer.html">Dimsum Reiswijzer</a><a href="inspiratie.html#reisblogs">Reisblogs</a>
+          <a href="inspiratie.html#schoolvakanties">Schoolvakanties</a>
+          <a href="inspiratie.html#ervaringen">Ervaringen van onze reizigers</a>
+          <a href="inspiratie.html#inspiratiedagen">Inspiratiedagen en beurzen</a>
+        </div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col">
+          <h4>Leeftijden</h4>
+          <a href="leeftijden.html#4-11">4-11 jaar</a>
+          <a href="leeftijden.html#12plus">12+ jaar</a>
+          <a href="leeftijden.html#alle">Alle leeftijden</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap">
+      <a href="#" class="nav-link">Over Dimsum <span class="arrow">▾</span></a>
+      <div class="nav-dropdown" style="min-width:220px;padding:20px 24px 16px">
+        <div class="nav-dropdown-col">
+          <a href="wie-zijn-wij.html">Wie zijn wij</a>
+          <a href="werkwijze.html">Onze werkwijze</a>
+          
+          <a href="duurzaam-reizen.html">Duurzaam reizen</a><a href="zeker-op-reis.html">Zeker op reis</a>
+        </div>
+      </div>
+    </div>
+    <a href="contact.html" class="nav-link">Contact</a><div class="nav-cta-wrap">
+      <button class="nav-cta" onclick="window.location='reisplan.html'">Ons Reisplan</button>
+    </div>
+    <a href="tel:+31302300847" class="nav-phone-btn" id="nav-phone-btn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      +31 (0)30 – 2300847
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Familiereizen<br>naar Azië &amp; Midden-Oosten</h1>
+    <p class="hero-subtitle">Bijzondere familiereizen naar Azië en het Midden-Oosten, volledig op maat. Met rust, avontuur en de juiste accommodaties voor het hele gezin.</p>
+
+  </div>
+  <div class="hero-photo-float" style="background:url('./images/SPRINGENDWOESTIJN.webp') center/cover no-repeat;"></div>
+  <div class="hero-certs">
+    <img src="./images/ANVR.webp" alt="ANVR" class="hero-cert-logo">
+    <img src="./images/SGR.png" alt="SGR" class="hero-cert-logo">
+    <img src="./images/CALAMITEITENFONDS.png" alt="Calamiteitenfonds" class="hero-cert-logo">
+  </div>
+  <div class="hero-search">
+    <div class="hero-search-field">
+      <label class="hero-search-label">Waar willen jullie heen?</label>
+      <div class="custom-select-wrap" id="custom-bestemming">
+        <div class="custom-select-trigger" onclick="toggleCustomSelect(this)">
+          <span class="custom-select-value">Alle bestemmingen</span>
+          <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#635E5A" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="custom-select-dropdown">
+          <div class="custom-select-group">
+            <div class="custom-select-option selected" data-value="" onclick="selectOption(this, 'custom-bestemming')">Alle bestemmingen</div>
+          </div>
+          <div class="custom-select-group">
+            <div class="custom-select-group-label">Azië</div>
+            <div class="custom-select-option" data-value="cambodja.html" onclick="selectOption(this, 'custom-bestemming')">Cambodja</div>
+            <div class="custom-select-option" data-value="china.html" onclick="selectOption(this, 'custom-bestemming')">China</div>
+            <div class="custom-select-option" data-value="georgie.html" onclick="selectOption(this, 'custom-bestemming')">Georgië</div>
+            <div class="custom-select-option" data-value="india.html" onclick="selectOption(this, 'custom-bestemming')">India</div>
+            <div class="custom-select-option" data-value="indonesie.html" onclick="selectOption(this, 'custom-bestemming')">Indonesië</div>
+            <div class="custom-select-option" data-value="japan.html" onclick="selectOption(this, 'custom-bestemming')">Japan</div>
+            <div class="custom-select-option" data-value="maleisie.html" onclick="selectOption(this, 'custom-bestemming')">Maleisië</div>
+            <div class="custom-select-option" data-value="srilanka.html" onclick="selectOption(this, 'custom-bestemming')">Sri Lanka</div>
+            <div class="custom-select-option" data-value="taiwan.html" onclick="selectOption(this, 'custom-bestemming')">Taiwan</div>
+            <div class="custom-select-option" data-value="thailand.html" onclick="selectOption(this, 'custom-bestemming')">Thailand</div>
+            <div class="custom-select-option" data-value="turkije.html" onclick="selectOption(this, 'custom-bestemming')">Turkije</div>
+            <div class="custom-select-option" data-value="vietnam.html" onclick="selectOption(this, 'custom-bestemming')">Vietnam</div>
+            <div class="custom-select-option" data-value="zuidkorea.html" onclick="selectOption(this, 'custom-bestemming')">Zuid-Korea</div>
+          </div>
+          <div class="custom-select-group">
+            <div class="custom-select-group-label">Midden-Oosten</div>
+            <div class="custom-select-option" data-value="egypte.html" onclick="selectOption(this, 'custom-bestemming')">Egypte</div>
+            <div class="custom-select-option" data-value="emiraten.html" onclick="selectOption(this, 'custom-bestemming')">Emiraten</div>
+            <div class="custom-select-option" data-value="jordanie.html" onclick="selectOption(this, 'custom-bestemming')">Jordanië</div>
+            <div class="custom-select-option" data-value="oman.html" onclick="selectOption(this, 'custom-bestemming')">Oman</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-search-field">
+      <label class="hero-search-label">Hoe lang op reis?</label>
+      <select class="hero-search-select" id="search-duur">
+        <option value="">Alle reisduren</option>
+        <option value="1-10">1-10 dagen</option>
+        <option value="11-15">11-15 dagen</option>
+        <option value="16-21">16-21 dagen</option>
+        <option value="22">22+ dagen</option>
+      </select>
+    </div>
+    <div class="hero-search-field">
+      <label class="hero-search-label">Leeftijd kinderen</label>
+      <select class="hero-search-select" id="search-leeftijd">
+        <option value="">Leeftijd kinderen</option>
+        <option value="4-11">4-11 jaar</option>
+        <option value="12plus">12+ jaar</option>
+        <option value="alle">Alle leeftijden</option>
+      </select>
+    </div>
+    <button class="hero-search-btn" onclick="doSearch()">Zoeken</button>
+  </div>
+  <div class="hero-wave"><svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,55 C240,70 480,40 720,55 C960,70 1200,40 1440,55 L1440,80 L0,80 Z" fill="#F5F0EB"/></svg></div>
+</section>
+
+<!-- INTRO -->
+<section class="intro-section">
+  <h2>Individuele rondreizen voor families</h2>
+  <p>Dimsum Reizen organiseert graag voor jou een goed uitgebalanceerde reis met genoeg rustmomenten en geschikte accommodaties voor jou en je kinderen. We weten welke treinreizen goed te doen zijn, waar je beter met privétransport kunt reizen en waar je even bij kunt komen op het strand. Of je nu peuters meeneemt of opgroeiende pubers, we weten ze allemaal te vermaken.</p>
+</section>
+
+<!-- THREE CARDS -->
+<section class="three-cards">
+  <a href="bestemmingen.html" class="three-card" style="text-decoration:none">
+    <div class="three-card-img" style="background:url('./images/RONDREIZENTEGEL.jpg') center/cover no-repeat"><span class="three-card-img-label">Bestemmingen</span></div>
+    <div class="three-card-btn">Bekijk onze familiebestemmingen</div>
+  </a>
+  <a href="inspiratie.html" class="three-card" style="text-decoration:none">
+    <div class="three-card-img" style="background:url('./images/INSPIRATIETEGEL.webp') center/cover no-repeat"><span class="three-card-img-label">Inspiratie</span></div>
+    <div class="three-card-btn">Blogs, tips & ervaringen</div>
+  </a>
+  <a href="werkwijze.html" class="three-card" style="text-decoration:none">
+    <div class="three-card-img" style="background:url('./images/DIMSUMGROEPSFOTO.jpeg') center/cover no-repeat"><span class="three-card-img-label">Onze werkwijze</span></div>
+    <div class="three-card-btn">Hoe wij jouw reis samenstellen</div>
+  </a>
+</section>
+
+<div class="adventure-divider"><span></span></div>
+
+<!-- POPULAR -->
+<section id="populair" class="popular-section">
+  <h2>Populaire familiereizen</h2>
+  <p>Laat je inspireren door onze meest geboekte familiereizen naar Azië en het Midden-Oosten. Volledig op maat, afgestemd op jullie gezin.</p>
+  <div class="popular-grid">
+    <div class="popular-card">
+      <div class="popular-card-img" style="background:url('./images/POPCHINA.webp') center/cover no-repeat"><button class="popular-card-suitcase" onclick="if(this.classList.contains('suitcase-active')){removeFromSaved('China Familiereis | Actieve gezinsreis');this.classList.remove('suitcase-active')}else{addToSaved('Familiereis','China Familiereis | Actieve gezinsreis','./images/ACTIEVEREISCHINA.webp','China','https://www.dim-sum.nl/china/rondreizen/china-familiereis-actieve-gezinsreis');this.classList.add('suitcase-active')}"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="8" width="20" height="13" rx="2"/><path d="M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button></div>
+      <div class="popular-card-body"><div class="popular-card-tag">Rondreis</div><div class="popular-card-title"><a href="china.html">China Familiereis | Actieve gezinsreis</a></div><div class="popular-card-desc">Een fantastische rondreis voor uw gezin vol lokale beleving en buiten de massa</div><ul class="popular-card-meta"><li>21 dagen</li><li>vanaf €1695 per persoon</li></ul><a href="china.html" class="popular-card-cta">Bekijken</a></div>
+    </div>
+    <div class="popular-card">
+      <div class="popular-card-img" style="background:url('./images/POPJAPAN.jpg') center/cover no-repeat"><button class="popular-card-suitcase" onclick="if(this.classList.contains('suitcase-active')){removeFromSaved('Japan Familiereis');this.classList.remove('suitcase-active')}else{addToSaved('Familiereis','Japan Familiereis','./images/POPJAPAN.jpg','Japan','https://www.dim-sum.nl/japan/rondreizen/japan-familiereis');this.classList.add('suitcase-active')}"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="8" width="20" height="13" rx="2"/><path d="M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button></div>
+      <div class="popular-card-body"><div class="popular-card-tag">Rondreis</div><div class="popular-card-title"><a href="japan.html">Japan Familiereis</a></div><div class="popular-card-desc">14-daagse familiereis door Japan langs hoogtepunten, verborgen plekjes en leuke gezinsuitstapjes!</div><ul class="popular-card-meta"><li>14 dagen</li><li>vanaf €2195 per persoon</li></ul><a href="japan.html" class="popular-card-cta">Bekijken</a></div>
+    </div>
+    <div class="popular-card">
+      <div class="popular-card-img" style="background:url('./images/POPBALILOMBOK.jpg') center/cover no-repeat"><button class="popular-card-suitcase" onclick="if(this.classList.contains('suitcase-active')){removeFromSaved('Tienerreis Bali, Komodo en Lombok');this.classList.remove('suitcase-active')}else{addToSaved('Familiereis','Tienerreis Bali, Komodo en Lombok','./images/POPBALILOMBOK.jpg','Indonesië','https://www.dim-sum.nl/indonesie/rondreizen/tienerreis-bali-komodo-en-lombok');this.classList.add('suitcase-active')}"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="8" width="20" height="13" rx="2"/><path d="M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button></div>
+      <div class="popular-card-body"><div class="popular-card-tag">Rondreis</div><div class="popular-card-title"><a href="indonesie.html">Tienerreis Bali, Komodo en Lombok</a></div><div class="popular-card-desc">Een gave familiereis boordevol activiteiten voor het gehele gezin!</div><ul class="popular-card-meta"><li>18 dagen</li><li>vanaf €2975 per persoon</li></ul><a href="indonesie.html" class="popular-card-cta">Bekijken</a></div>
+    </div>
+    <div class="popular-card">
+      <div class="popular-card-img" style="background:url('./images/POPSRILANKA.webp') center/cover no-repeat"><button class="popular-card-suitcase" onclick="if(this.classList.contains('suitcase-active')){removeFromSaved('Familiereis Sri Lanka – Tienerproof');this.classList.remove('suitcase-active')}else{addToSaved('Familiereis','Familiereis Sri Lanka – Tienerproof','./images/POPSRILANKA.webp','Sri Lanka','https://www.dim-sum.nl/sri-lanka/rondreizen/familiereis-sri-lanka-tienerproof');this.classList.add('suitcase-active')}"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="8" width="20" height="13" rx="2"/><path d="M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button></div>
+      <div class="popular-card-body"><div class="popular-card-tag">Rondreis</div><div class="popular-card-title"><a href="srilanka.html">Familiereis Sri Lanka – Tienerproof</a></div><div class="popular-card-desc">De ideale rondreis voor tieners en ouders! Ga raften en hiken door tropisch regenwoud, spot dieren tijdens een safari en relax aan breed strand.</div><ul class="popular-card-meta"><li>22 dagen</li><li>vanaf €1895 per persoon</li></ul><a href="srilanka.html" class="popular-card-cta">Bekijken</a></div>
+    </div>
+    <div class="popular-card">
+      <div class="popular-card-img" style="background:url('./images/POPVIETNAM.webp') center/cover no-repeat"><button class="popular-card-suitcase" onclick="if(this.classList.contains('suitcase-active')){removeFromSaved('Vietnam Familiereis');this.classList.remove('suitcase-active')}else{addToSaved('Familiereis','Vietnam Familiereis','./images/POPVIETNAM.webp','Vietnam','https://www.dim-sum.nl/vietnam/rondreizen/vietnam-familiereis');this.classList.add('suitcase-active')}"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="8" width="20" height="13" rx="2"/><path d="M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button></div>
+      <div class="popular-card-body"><div class="popular-card-tag">Rondreis</div><div class="popular-card-title"><a href="vietnam.html">Vietnam Familiereis</a></div><div class="popular-card-desc">Een comfortabele familiereis met fijne hotels, gave activiteiten, culinaire lekkernijen en lokale ontmoetingen</div><ul class="popular-card-meta"><li>21 dagen</li><li>vanaf €2650 per persoon</li></ul><a href="vietnam.html" class="popular-card-cta">Bekijken</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVICE -->
+<section class="advice-section">
+  <div class="advice-photo" style="background:url('./images/TREINSRI.jpg') center/cover no-repeat;"></div>
+  <div class="advice-content">
+    <h2>Persoonlijk advies van reizende ouders</h2>
+    <p>Wij hebben zelf uitgebreide ervaring in reizen met kinderen door Azië, omdat we zelf kinderen hebben en graag samen met hen op pad gaan. Vragen als "Waar kan ik heet water krijgen om de maaltijdpotjes te verwarmen?" vinden wij niet raar. Ook niet om een dag ergens langer te blijven dan normaal en een zwembad hoeft er zeker niet altijd bij te ontbreken.</p>
+    <p>Ook als je kinderen op en top pubers zijn, hebben we genoeg ideeën om ze te prikkelen. Ghibli en Anime in Japan, tuktukken in Sri Lanka, zandsurfen in Oman of chillen in een infinity pool — we weten precies waar je moet zijn voor leuke, sportieve en leerzame activiteiten. Bij ons maak je de reis van je leven, samen met je kinderen!</p>
+    <div class="advice-cta"><a href="bestemmingen.html" class="btn-red">Bekijk onze familiereizen</a></div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <div class="benefits-content">
+    <h2>De voordelen van reizen met Dimsum</h2>
+    <ul class="benefits-list">
+      <li><span class="check">✓</span> Persoonlijk advies op maat</li>
+      <li><span class="check">✓</span> 24/7 bereikbaar op reis</li>
+      <li><span class="check">✓</span> Lokale gidsen en chauffeurs die Dimsum gezinnen begrijpen</li>
+      <li><span class="check">✓</span> Rust ingebouwd waar nodig</li>
+      <li><span class="check">✓</span> Geschikt voor alle leeftijden, van peuter tot puber</li>
+    </ul>
+    <p class="benefits-text">Onze lokale agenten, chauffeurs en gidsen zijn gewend om reizen te organiseren voor Dimsum gezinnen. Ze begrijpen wat je wilt en waarom je soms bepaalde zaken juist anders wilt dan normaal.</p>
+  </div>
+  <div class="benefits-photo" style="background:url('./images/KIDSBUSAZIE.jpg') center/cover no-repeat;"></div>
+  <p class="benefits-destinations">De bestemmingen in ons aanbod die geschikt zijn voor reizen met kinderen zijn China, Japan, Zuid-Korea, Taiwan, Thailand, Vietnam, Cambodja, Indonesië, Maleisië, Sri Lanka, Oman, Jordanië en Egypte. Voor elk gezin en elke leeftijd is er een passende reis.</p>
+</section>
+
+<!-- TRUSTPILOT -->
+<section class="trustpilot-section">
+  <div class="tp-row">
+    <div class="tp-score" onclick="window.open('https://nl.trustpilot.com/review/dim-sum.nl?utm_medium=trustbox&utm_source=Carousel','_blank')" style="cursor:pointer">
+      <div class="tp-score-label">Uitstekend</div>
+      <div class="tp-stars-big"><div class="tp-star-block">★</div><div class="tp-star-block">★</div><div class="tp-star-block">★</div><div class="tp-star-block">★</div><div class="tp-star-block">★</div></div>
+      <div class="tp-count">Gebaseerd op 534 reviews</div>
+      <div class="tp-brand"><span class="tp-brand-star">★</span> Trustpilot</div>
+    </div>
+    <div class="tp-reviews-row">
+      <div class="tp-review">
+        <div class="tp-review-stars"><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div></div>
+        <div class="tp-review-title">Een mooie goed georganiseerde reis</div>
+        <div class="tp-review-text">Samen met de mensen van Dim-Sum hebben we een prachtige reis naar Japan uitgest...</div>
+        <div class="tp-review-author">E. Attinger, 22 april</div>
+      </div>
+      <div class="tp-review">
+        <div class="tp-review-stars"><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><span class="tp-review-verified">✓ Geverifieerd</span></div>
+        <div class="tp-review-title">Alles goed geregeld en toen er op het...</div>
+        <div class="tp-review-text">Alles goed geregeld en toen er op het laatste moment iets misging, hebben ze het...</div>
+        <div class="tp-review-author">Luuk, 11 april</div>
+      </div>
+      <div class="tp-review">
+        <div class="tp-review-stars"><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div><div class="tp-review-star">★</div></div>
+        <div class="tp-review-title">Tweede China rondreis</div>
+        <div class="tp-review-text">Dit jaar voor de tweede keer onze rondreis door China door Dimsum Reizen laten r...</div>
+        <div class="tp-review-author">R.R. Casteleijn, 4 april</div>
+      </div>
+    </div>
+    <div class="tp-arrow">›</div>
+  </div>
+  <div class="tp-note">Onze reviews met 4 en 5 sterren</div>
+</section>
+
+<!-- GREY FOOTER: Newsletter, Cookies, Social -->
+<section class="grey-footer">
+  <div class="grey-footer-inner">
+    <div class="grey-newsletter">
+      <h3>Ontvang onze nieuwsbrief</h3>
+      <p class="label">Uw email-adres:</p>
+      <input type="email" placeholder="Uw email-adres">
+      <label><input type="checkbox"> Ik ga akkoord met het gebruik van mijn e-mail adres, zodat ik de nieuwsbrief van Dimsum Reizen kan ontvangen.</label>
+      <button class="grey-btn-red">Inschrijven</button>
+    </div>
+    <div class="grey-cookies">
+      <h3>Cookies en privacy</h3>
+      <p>De website van Dimsum Reizen maakt gebruik van cookies. Deze cookies onderscheiden we in de categorieën functionele, analytische, advertentie en Social Media Cookies.</p>
+      <a href="https://www.dim-sum.nl/over-ons/cookiebeleid" target="_blank">Cookiebeleid Dimsum Reizen</a>
+      <a href="https://www.dim-sum.nl/over-ons/privacy-beleid" target="_blank">Privacy policy</a>
+    </div>
+    <div class="grey-social">
+      <h3>Social media</h3>
+      <div class="grey-social-icons">
+        <a href="https://www.facebook.com/dimsumreizen/" target="_blank" class="grey-icon-link"><img src="./images/FB.png" alt="Facebook" class="grey-icon-img"></a>
+        <a href="https://www.flickr.com/photos/dimsumreizen/albums/" target="_blank" class="grey-icon-link"><img src="./images/FLICKR.png" alt="Flickr" class="grey-icon-img"></a>
+        <a href="https://www.instagram.com/dimsumreizen" target="_blank" class="grey-icon-link"><img src="./images/INSTA.png" alt="Instagram" class="grey-icon-img"></a>
+        <a href="https://www.youtube.com/channel/UCAIsAiCnMesf09V9-vNQwxg" target="_blank" class="grey-icon-link"><img src="./images/YT.png" alt="YouTube" class="grey-icon-img"></a>
+      </div>
+    </div>
+  </div>
+  <div class="green-element"><img src="./images/GROENELEMENT.webp" alt="" class="green-element-img"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-red">
+  <div class="footer-red-inner">
+    <div>
+      <h3>Alle Dimsum bestemmingen</h3>
+      <div class="footer-destinations">
+        <div><a href="https://www.dim-sum.nl/armenie" target="_blank">Armenië</a><a href="https://www.dim-sum.nl/azerbeidzjan" target="_blank">Azerbeidzjan</a><a href="https://www.dim-sum.nl/bangladesh" target="_blank">Bangladesh</a><a href="https://www.dim-sum.nl/bhutan" target="_blank">Bhutan</a><a href="https://www.dim-sum.nl/cambodja" target="_blank">Cambodja</a><a href="https://www.dim-sum.nl/centraal-azie" target="_blank">Centraal Azië</a><a href="https://www.dim-sum.nl/china" target="_blank">China</a><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="https://www.dim-sum.nl/filipijnen" target="_blank">Filipijnen</a><a href="https://www.dim-sum.nl/georgie" target="_blank">Georgië</a><a href="india.html">India</a><a href="https://www.dim-sum.nl/indonesie" target="_blank">Indonesië</a><a href="https://www.dim-sum.nl/iran" target="_blank">Iran</a></div>
+        <div><a href="https://www.dim-sum.nl/japan" target="_blank">Japan</a><a href="jordanie.html">Jordanië</a><a href="https://www.dim-sum.nl/kazachstan" target="_blank">Kazachstan</a><a href="https://www.dim-sum.nl/kirgizstan" target="_blank">Kirgizstan</a><a href="https://www.dim-sum.nl/ladakh" target="_blank">Ladakh</a><a href="https://www.dim-sum.nl/laos" target="_blank">Laos</a><a href="https://www.dim-sum.nl/libanon" target="_blank">Libanon</a><a href="maleisie.html">Maleisië</a><a href="https://www.dim-sum.nl/midden-oosten" target="_blank">Midden-Oosten</a><a href="https://www.dim-sum.nl/mongolie" target="_blank">Mongolië</a><a href="https://www.dim-sum.nl/myanmar" target="_blank">Myanmar</a><a href="https://www.dim-sum.nl/nepal" target="_blank">Nepal</a><a href="https://www.dim-sum.nl/oezbekistan" target="_blank">Oezbekistan</a><a href="oman.html">Oman</a></div>
+        <div><a href="https://www.dim-sum.nl/pakistan" target="_blank">Pakistan</a><a href="https://www.dim-sum.nl/papoea" target="_blank">Papoea</a><a href="https://www.dim-sum.nl/nieuw-guinea" target="_blank">Nieuw Guinea</a><a href="https://www.dim-sum.nl/saoedi-arabie" target="_blank">Saoedi-Arabië</a><a href="srilanka.html">Sri Lanka</a><a href="https://www.dim-sum.nl/tadzjikistan" target="_blank">Tadzjikistan</a><a href="taiwan.html">Taiwan</a><a href="thailand.html">Thailand</a><a href="https://www.dim-sum.nl/tibet" target="_blank">Tibet</a><a href="turkije.html">Turkije</a><a href="https://www.dim-sum.nl/turkmenistan" target="_blank">Turkmenistan</a><a href="vietnam.html">Vietnam</a><a href="zuidkorea.html">Zuid-Korea</a></div>
+      </div>
+    </div>
+    <div>
+      <h3>Certificeringen</h3>
+      <div class="footer-certs">
+        <div class="footer-cert"><img src="./images/SGR.png" alt="SGR"></div>
+        <div class="footer-cert"><img src="./images/SGRZ.jpg" alt="SGRZ"></div>
+        <div class="footer-cert"><img src="./images/ANVR.webp" alt="ANVR"></div>
+        <div class="footer-cert"><img src="./images/CALAMITEITENFONDS.png" alt="Calamiteitenfonds"></div>
+        <div class="footer-cert"><img src="./images/TREESFORALL.webp" alt="Trees for All"></div>
+        <div class="footer-cert"><img src="./images/DEMAATWERK.png" alt="De Maatwerk Specialisten"></div>
+      </div>
+
+    </div>
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p><strong>Dimsum Reizen</strong></p>
+      <p>Minrebroederstraat 5</p>
+      <p>3512 GS Utrecht</p>
+      <p>The Netherlands</p>
+      <div class="email">✉ info@dim-sum.nl</div>
+      <a href="#" class="footer-phone">📞 +31 (0)30 - 2300847</a>
+      <div class="footer-social-row">
+        <div class="footer-social-circle">f</div>
+        <div class="footer-social-circle">✉</div>
+        <div class="footer-social-circle">▶</div>
+        <div class="footer-social-circle">P</div>
+        <div class="footer-social-circle">X</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© Dimsum Reizen - Privacy policy</div>
+</footer>
+
+<script>
+function positionPhoneBtn() {
+  const wrap = document.querySelector('.nav-cta-wrap');
+  const btn = document.getElementById('nav-phone-btn');
+  if (!wrap || !btn) return;
+  const r = wrap.getBoundingClientRect();
+  const btnWidth = btn.offsetWidth;
+  const rightEdge = Math.min(r.right, window.innerWidth - 40);
+  btn.style.left = (rightEdge - btnWidth) + 'px';
+}
+window.addEventListener('load', function(){ positionPhoneBtn(); document.getElementById('nav-phone-btn').style.opacity='1'; });
+window.addEventListener('resize', positionPhoneBtn);
+</script>
+
+<script>
+function loadSaved() {
+  try { return JSON.parse(sessionStorage.getItem('dimsum_saved') || '[]'); } catch(e) { return []; }
+}
+function removeFromSaved(title) {
+  let items = loadSaved();
+  items = items.filter(i => i.title !== title);
+  try { sessionStorage.setItem('dimsum_saved', JSON.stringify(items)); } catch(e) {}
+}
+
+function addToSaved(type, title, img, land, url) {
+  let items = loadSaved();
+  if (items.find(i => i.title === title)) return;
+  items.unshift({ type, title, img, land, url: url || '#' });
+  try { sessionStorage.setItem('dimsum_saved', JSON.stringify(items)); } catch(e) {}
+}
+
+
+function toggleCustomSelect(trigger) {
+  const wrap = trigger.closest('.custom-select-wrap');
+  const dropdown = wrap.querySelector('.custom-select-dropdown');
+  const isOpen = dropdown.classList.contains('open');
+  document.querySelectorAll('.custom-select-dropdown.open').forEach(d => {
+    d.classList.remove('open');
+    d.previousElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    dropdown.classList.add('open');
+    trigger.classList.add('open');
+  }
+}
+function selectOption(option, wrapId) {
+  const wrap = document.getElementById(wrapId);
+  const trigger = wrap.querySelector('.custom-select-trigger');
+  const valueEl = trigger.querySelector('.custom-select-value');
+  wrap.querySelectorAll('.custom-select-option').forEach(o => o.classList.remove('selected'));
+  option.classList.add('selected');
+  valueEl.textContent = option.textContent;
+  wrap.dataset.value = option.dataset.value;
+  wrap.querySelector('.custom-select-dropdown').classList.remove('open');
+  trigger.classList.remove('open');
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.custom-select-wrap')) {
+    document.querySelectorAll('.custom-select-dropdown.open').forEach(d => {
+      d.classList.remove('open');
+      d.previousElementSibling.classList.remove('open');
+    });
+  }
+});
+
+function doSearch() {
+  const bestemmingWrap = document.getElementById('custom-bestemming');
+  const bestemming = bestemmingWrap ? (bestemmingWrap.dataset.value || '') : '';
+  const leeftijd = document.getElementById('search-leeftijd').value;
+
+  if (bestemming) {
+    window.location.href = bestemming;
+  } else if (leeftijd === '4-11') {
+    window.location.href = 'leeftijden.html#4-11';
+  } else if (leeftijd === '12plus') {
+    window.location.href = 'leeftijden.html#12plus';
+  } else if (leeftijd === 'alle') {
+    window.location.href = 'leeftijden.html#alle';
+  } else {
+    window.location.href = 'bestemmingen.html';
+  }
+}
+</script>
+</body>
+</html>

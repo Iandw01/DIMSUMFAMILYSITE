@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimsum Family - Zeker op reis</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C8321E;--dark-red:#A52714;--cream:#F5F0EB;--dark:#635E5A;--muted:#6B6560;--light-muted:#8A8580;--border:#E8E3DE}
+body{font-family:'Montserrat',sans-serif;color:var(--dark);background:var(--cream);overflow-x:hidden;font-size:13px}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;padding:0 40px;height:36px;background:white;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nav-logo{flex-shrink:0;display:flex;align-items:center;position:relative;z-index:101}
+.nav-logo-img{height:80px;width:auto;border-radius:0 0 10px 10px;position:relative;top:20px}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-link{font-size:12px;font-weight:600;color:var(--dark);cursor:pointer;padding:0 14px;transition:all .2s;background:none;border:none;font-family:inherit;height:36px;display:flex;align-items:center}
+.nav-link:hover{background:var(--red);color:white !important}
+.nav-link .arrow{font-size:10px;margin-left:3px}
+.nav-dropdown-wrap{position:relative;height:36px;display:flex;align-items:center}
+.nav-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:white;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:28px 30px 20px;min-width:480px;z-index:200;display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.nav-dropdown-wrap:hover .nav-dropdown{opacity:1;visibility:visible;pointer-events:auto}
+.nav-dropdown-col{flex:1;display:flex;flex-direction:column;align-self:flex-start}
+.nav-dropdown-col h4{font-weight:800;font-size:12px;margin-bottom:6px;color:var(--dark)}
+.nav-dropdown-col a{display:block;font-size:11px;color:var(--muted);padding:3px 0;transition:color .2s}
+.nav-dropdown-col a:hover{color:var(--red)}
+.nav-dropdown-divider{width:1px;background:var(--border);margin:0 28px}
+.nav-cta{background:var(--red);color:white;border:none;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .2s}
+.nav-cta:hover{background:var(--dark-red)}
+.nav-cta-wrap{position:relative}
+.nav-phone-btn{position:fixed;top:36px;background:#4A8FD4;color:white;border:none;padding:9px 20px;border-radius:0 0 8px 8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none;transition:background .2s;z-index:99;opacity:0}
+.nav-phone-btn:hover{background:#3a7bbf}
+.nav-phone-btn svg{width:14px;height:14px;fill:white}
+
+/* HERO */
+.hero{min-height:26vh;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('./images/HEADER.jpg') center 40%/cover no-repeat;background-color:#1a3a2a}
+.hero-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 50%,transparent 75%)}
+.hero-content{position:relative;z-index:2;padding:100px 40px 36px;max-width:1400px;margin:0 auto}
+.hero-breadcrumb{font-size:11px;color:rgba(255,255,255,.7);margin-bottom:16px}
+.hero-breadcrumb a{color:rgba(255,255,255,.85);font-weight:600}
+.hero-title{font-weight:900;font-size:clamp(28px,4vw,42px);color:white;line-height:1.05;margin-bottom:12px;text-shadow:1px 1px 6px rgba(0,0,0,.4)}
+.hero-wave{position:absolute;bottom:0;left:0;right:0;z-index:4;line-height:0}
+.hero-wave svg{width:100%;height:60px}
+
+/* CERT BAR */
+.cert-bar{background:white;padding:24px 40px;border-bottom:1px solid var(--border)}
+.cert-bar-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.cert-bar p{font-size:12px;color:var(--muted);line-height:1.6;flex:1}
+.cert-logos{display:flex;gap:16px;align-items:center;flex-shrink:0}
+.cert-logo{height:48px;width:auto;object-fit:contain}
+
+/* ARTIKEL */
+.artikel-section{background:white;padding:40px 40px 56px}
+.artikel-inner{max-width:860px;margin:0 auto}
+.artikel-inner h2{font-weight:900;font-size:18px;color:var(--dark);margin:40px 0 12px;padding-top:8px;border-top:2px solid var(--border)}
+.artikel-inner h2:first-child{margin-top:0;border-top:none;padding-top:0}
+.artikel-inner p{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:14px}
+.artikel-inner a{color:var(--red);font-weight:600}
+.artikel-inner a:hover{text-decoration:underline}
+.artikel-inner ul{margin:10px 0 14px 20px}
+.artikel-inner ul li{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:4px}
+.artikel-inner ol{margin:10px 0 14px 20px}
+.artikel-inner ol li{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:4px}
+.artikel-inner h3{font-weight:800;font-size:14px;color:var(--dark);margin:20px 0 8px}
+.kleurcode-list{list-style:none;margin:10px 0 14px 0 !important}
+.kleurcode-list li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px;color:var(--muted)}
+.kleurcode-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.toc{background:var(--cream);border-radius:6px;padding:20px 24px;margin-bottom:32px}
+.toc p{font-weight:700;font-size:13px;color:var(--dark);margin-bottom:10px}
+.toc ol{margin:0 0 0 16px}
+.toc ol li{font-size:12px;color:var(--muted);line-height:1.9;margin-bottom:0}
+.toc ol li a{color:var(--red);font-weight:600}
+
+/* FOOTER */
+.grey-footer{background:#E8E3DE;padding:50px 60px;position:relative;overflow:hidden}
+.grey-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px}
+.grey-footer h3{font-weight:800;font-size:13px;margin-bottom:10px;color:var(--dark)}
+.grey-newsletter p,.grey-newsletter .label{font-size:11px;color:var(--muted);margin-bottom:8px}
+.grey-newsletter input[type="email"]{width:100%;padding:9px 12px;border:1px solid var(--border);font-family:inherit;font-size:12px;margin-bottom:8px}
+.grey-newsletter label{display:flex;gap:8px;font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.grey-btn-red{background:var(--red);color:white;border:none;padding:9px 20px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.grey-cookies p{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.grey-cookies a{display:block;font-size:11px;color:var(--red);font-weight:600;margin-top:4px}
+.grey-social-icons{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.grey-icon-link{width:36px;height:36px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.grey-icon-img{width:22px;height:22px;object-fit:contain}
+.green-element{position:absolute;bottom:0;right:0;width:200px;height:200px;pointer-events:none}
+.green-element-img{width:100%;height:100%;object-fit:contain;object-position:bottom right}
+.footer-red{background:var(--red);color:white;padding:60px 60px 20px}
+.footer-red-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
+.footer-red h3{font-weight:800;font-size:13px;margin-bottom:14px;color:white}
+.footer-destinations{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 32px}
+.footer-destinations a{display:block;font-size:11px;color:rgba(255,255,255,.8);padding:4px 0;transition:color .2s}
+.footer-destinations a:hover{color:white}
+.footer-certs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.footer-cert{background:white;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;width:60px;height:60px}
+.footer-cert img{max-width:100%;max-height:100%;object-fit:contain}
+.footer-contact p{font-size:11px;color:rgba(255,255,255,.9);line-height:1.7;margin-bottom:4px}
+.footer-contact .email{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:white}
+.footer-phone{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 18px;border:2px solid white;border-radius:30px;color:white;font-size:11px;font-weight:600;transition:background .2s}
+.footer-phone:hover{background:rgba(255,255,255,.1)}
+.footer-social-row{display:flex;gap:10px;margin-top:20px}
+.footer-social-circle{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:700;cursor:pointer}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 0;margin-top:40px;border-top:1px solid rgba(255,255,255,.2);text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="index.html"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" class="nav-logo-img"></a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <a href="bestemmingen.html" class="nav-link">Bestemmingen <span class="arrow">▾</span></a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown-col"><h4>Azië</h4><a href="cambodja.html">Cambodja</a><a href="china.html">China</a><a href="georgie.html">Georgië</a><a href="india.html">India</a><a href="indonesie.html">Indonesië</a><a href="japan.html">Japan</a><a href="maleisie.html">Maleisië</a></div>
+        <div class="nav-dropdown-col"><h4 style="visibility:hidden">Azië</h4><a href="srilanka.html">Sri Lanka</a><a href="taiwan.html">Taiwan</a><a href="thailand.html">Thailand</a><a href="turkije.html">Turkije</a><a href="vietnam.html">Vietnam</a><a href="zuidkorea.html">Zuid-Korea</a></div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col"><h4>Midden-Oosten</h4><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="jordanie.html">Jordanië</a><a href="oman.html">Oman</a></div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap">
+      <a href="inspiratie.html" class="nav-link">Inspiratie <span class="arrow">▾</span></a>
+      <div class="nav-dropdown" style="min-width:420px;padding:20px 24px 16px">
+        <div class="nav-dropdown-col">
+          <h4>Inspiratie</h4>
+          <a href="reiswijzer.html">Dimsum Reiswijzer</a>
+          <a href="inspiratie.html#reisblogs">Reisblogs</a>
+          <a href="inspiratie.html#schoolvakanties">Schoolvakanties</a>
+          <a href="inspiratie.html#ervaringen">Ervaringen van onze reizigers</a>
+          <a href="inspiratie.html#inspiratiedagen">Inspiratiedagen en beurzen</a>
+        </div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col">
+          <h4>Leeftijden</h4>
+          <a href="leeftijden.html">4-11 jaar</a>
+          <a href="leeftijden.html#12plus">12+ jaar</a>
+          <a href="leeftijden.html#alle">Alle leeftijden</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap">
+      <a href="wie-zijn-wij.html" class="nav-link">Over Dimsum <span class="arrow">▾</span></a>
+      <div class="nav-dropdown" style="min-width:220px;padding:20px 24px 16px">
+        <div class="nav-dropdown-col">
+          <a href="wie-zijn-wij.html">Wie zijn wij</a>
+          <a href="werkwijze.html">Onze werkwijze</a>
+          <a href="duurzaam-reizen.html">Duurzaam reizen</a>
+          <a href="zeker-op-reis.html">Zeker op reis</a>
+        </div>
+      </div>
+    </div>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div class="nav-cta-wrap">
+      <button class="nav-cta" onclick="window.location='reisplan.html'">Ons Reisplan</button>
+    </div>
+    <a href="tel:+31302300847" class="nav-phone-btn" id="nav-phone-btn">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      +31 (0)30 – 2300847
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-breadcrumb"><a href="index.html">Home</a> › Zeker op reis</div>
+    <h1 class="hero-title">Zeker op reis</h1>
+  </div>
+  <div class="hero-wave"><svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,55 C240,70 480,40 720,55 C960,70 1200,40 1440,55 L1440,80 L0,80 Z" fill="white"/></svg></div>
+</section>
+
+<!-- CERT BAR -->
+<section class="cert-bar">
+  <div class="cert-bar-inner">
+    <p>Dimsum Reizen is aangesloten bij de ANVR, SGR en het Calamiteitenfonds. Zo loop je minimale financiële risico's en kun je met een gerust gevoel op reis.</p>
+    <div class="cert-logos">
+      <img src="./images/ANVR.webp" alt="ANVR" class="cert-logo">
+      <img src="./images/SGR.png" alt="SGR" class="cert-logo">
+      <img src="./images/CALAMITEITENFONDS.png" alt="Calamiteitenfonds" class="cert-logo">
+    </div>
+  </div>
+</section>
+
+<!-- ARTIKEL -->
+<section class="artikel-section">
+  <div class="artikel-inner">
+
+    <h2>Onze zekerheden voor een onbezorgde familiereis</h2>
+
+    <p>Bij Dimsum vinden wij het belangrijk dat jullie met een zeker gevoel op reis gaan. Pas dan kun je echt genieten! Dimsum Reizen is aangesloten bij de ANVR, SGR en het Calamiteitenfonds. Dit betekent dat wij aan strenge normen moeten voldoen ten aanzien van de geboden reis, de betalingsvoorwaarden en eventuele onoverkomelijkheden tijdens jullie reis. Zo loop je minimale financiële risico's en kunnen jullie met een gerust gevoel op reis. Wel zo fijn, onbezorgd met het hele gezin op reis gaan.</p>
+
+    <div class="toc">
+      <p>Ga direct door naar:</p>
+      <ol>
+        <li><a href="#anvr">ANVR-Reizigersvoorwaarden</a></li>
+        <li><a href="#sgr">Stichting Garantiefonds Reisgelden</a></li>
+        <li><a href="#calamiteitenfonds">Stichting Calamiteitenfonds Reizen</a></li>
+        <li><a href="#calamiteit">Calamiteit op de bestemming</a></li>
+        <li><a href="#boekingsvoorwaarden">Boekingsvoorwaarden Dimsum</a></li>
+        <li><a href="#reisadvies">Reisadvies en kleurcodes</a></li>
+        <li><a href="#vluchten">Vragen over vluchten en het luchtruim</a></li>
+        <li><a href="#brandstof">Brandstofprijzen</a></li>
+        <li><a href="#omboeken">Omboeken of annuleren</a></li>
+        <li><a href="#privacy">Privacy & cookiebeleid</a></li>
+      </ol>
+    </div>
+
+    <h2>Boek jullie familiereis met een gerust gevoel</h2>
+
+    <p>Kijken jullie ook zo uit naar een familiereis avontuur? Bij Dimsum maken wij het mogelijk voor ouders om bijzondere reizen te beleven samen met de kids. En dan natuurlijk onbezorgd, zowel voor, tijdens als na de reis, zodat jullie alleen nog maar hoeven te genieten.</p>
+
+    <p>Onze reisspecialisten luisteren naar jullie wensen, kennen de bestemmingen heel goed en zorgen tot in de kleinste details voor een passende reis voor het hele gezin. Mocht er onverhoopt toch iets zijn, dan zijn wij 24/7 bereikbaar. Daarnaast zijn wij aangesloten bij ANVR, SGR en Calamiteitenfonds voor eerlijke voorwaarden, zekerheid van repatriëring en meer. Zo kunnen jullie volledig ontzorgd en met een gerust gevoel op reis.</p>
+
+    <h2 id="anvr">ANVR-Reizigersvoorwaarden</h2>
+
+    <p>Dimsum Reizen is aangesloten bij de ANVR. De ANVR hanteert strenge normen voor het lidmaatschap en bevordert de kwaliteit van reizen en informatie daarover. De reizen van Dimsum worden aangeboden onder de ANVR-Reizigersvoorwaarden (ANVR-Reisvoorwaarden voor pakketreizen) die van toepassing zijn op alle aanbiedingen op deze website tenzij uitdrukkelijk wordt aangegeven dat dit niet het geval is.</p>
+
+    <p>Deze ANVR-Reizigersvoorwaarden zijn opgenomen in de ANVR-brochure 'Alles wat je moet weten als je op reis gaat'. De brochure bevat naast de ANVR-Reizigersvoorwaarden ook andere belangrijke informatie. <a href="https://www.anvr.nl/uploads/anvr_brochure_598bdd6fc8.pdf" target="_blank">Lees de ANVR-brochure</a>.</p>
+
+    <h2 id="sgr">Stichting Garantiefonds Reisgelden</h2>
+
+    <p>Dimsum Reizen is aangesloten bij de SGR. Dit certificaat is het bewijs dat onze rondreizen binnen de grenzen van de SGR-garantieregeling vallen. Ons lidmaatschap kun je controleren op de <a href="https://www.sgr.nl/aangesloten-reisorganisaties/" target="_blank">website van de SGR</a>. Wat houdt SGR-garantie in? Dit betekent dat je als consument zeker bent dat je vooruitbetaalde reisgeld wordt terugbetaald als de reisorganisatie financieel niet in staat is om de reis uit te voeren. Als je reis ook vervoer omvat en je al op de bestemming bent aangekomen, zorgt SGR ervoor dat je veilig terug naar huis reist.</p>
+
+    <h3>Eigen bijdrage aan SGR</h3>
+    <p>Sinds 1 februari 2021 wordt er voor elke reis die geboekt is bij een bij SGR aangesloten reisorganisatie €5 per persoon per boeking afgedragen. Hiermee is het mogelijk dat je onbezorgd op reis kunt blijven gaan.</p>
+
+    <h2 id="calamiteitenfonds">Stichting Calamiteitenfonds Reizen</h2>
+
+    <p>Dimsum Reizen is aangesloten bij de <a href="https://www.calamiteitenfonds.nl/" target="_blank">Stichting Calamiteitenfonds Reizen</a>. Binnen de grenzen van de garantieregeling van het Calamiteitenfonds vallen onze rondreizen onder de garantie van het Calamiteitenfonds. De garantie van het Calamiteitenfonds houdt in dat je als reiziger die deelneemt aan een reis waarop de garantie van toepassing is:</p>
+    <ul>
+      <li>(een deel van) je reissom terugkrijgt, indien wij de reis als gevolg van een calamiteit niet of niet volledig kunnen uitvoeren;</li>
+      <li>de noodzakelijke meerkosten vergoed krijgt, indien wij als gevolg van een calamiteit de reis moeten aanpassen of indien wij je vervroegd moeten repatriëren.</li>
+    </ul>
+    <p>Onder calamiteit wordt verstaan een door molest of natuurramp veroorzaakte abnormale gebeurtenis.</p>
+
+    <h2 id="calamiteit">Calamiteit op de bestemming</h2>
+
+    <p>Soms moet een reis onverwachts worden aangepast, bijvoorbeeld door een bosbrand of de dreiging van een orkaan. We begrijpen dat dit vragen en onzekerheid kan geven. Daarom blijven we continu met jullie in contact en houden we jullie op de hoogte van de situatie ter plaatse.</p>
+
+    <p>In overleg met jullie en in samenwerking met onze lokale partner zorgen we ervoor dat de reis, indien nodig, veilig en passend wordt aangepast. Wij werken bewust samen met lokale partners om jullie zo deskundig en snel mogelijk te helpen; zij kennen de bestemming immers het beste.</p>
+
+    <h2 id="boekingsvoorwaarden">Boekingsvoorwaarden Dimsum</h2>
+
+    <p>Dimsum Reizen heeft eigen aanvullende boekingsvoorwaarden naast de standaard ANVR-Reizigersvoorwaarden. Deze extra regels zijn bedoeld om de positie van de reiziger te versterken en gaan alleen over zaken die in de ANVR-voorwaarden worden genoemd of expliciet worden aangevuld. Belangrijk: deze aanvullende regels zijn niet besproken met de ANVR of de Consumentenbond en mogen de bestaande ANVR-voorwaarden niet vervangen of verzwakken.</p>
+
+    <p>Bekijk de <a href="https://www.dim-sum.nl/reisinfo/reisvoorwaarden" target="_blank">boekingsvoorwaarden van Dimsum Reizen</a> goed, bijvoorbeeld over aanbetalen en annuleren, want ze zijn aanvullend op de standaard ANVR-regels.</p>
+
+    <h2 id="reisadvies">Reisadvies en kleurcodes</h2>
+
+    <p>Voor elke bestemming wordt er vanuit het Ministerie van Buitenlandse Zaken een reisadvies afgegeven. In het <a href="https://www.nederlandwereldwijd.nl/reisadvies" target="_blank">actuele reisadvies</a> staat welke veiligheidsrisico's er zijn in een land of gebied. Met kleurcodes wordt het advies weergegeven:</p>
+
+    <ul class="kleurcode-list">
+      <li><span class="kleurcode-dot" style="background:#4CAF50"></span>Groen: geen risico's</li>
+      <li><span class="kleurcode-dot" style="background:#FFC107"></span>Geel: let op, risico's</li>
+      <li><span class="kleurcode-dot" style="background:#FF9800"></span>Oranje: alleen noodzakelijke reizen</li>
+      <li><span class="kleurcode-dot" style="background:#F44336"></span>Rood: niet reizen</li>
+    </ul>
+
+    <p>Mocht het reisadvies na jullie boeking veranderen en is de kleurcode oplopend, dan nemen wij direct contact met jullie op. Bij Dimsum willen we dat jullie met een gerust hart op reis kunnen. Daarom voeren wij geen reizen uit naar bestemmingen met een oranje of rood reisadvies. In het geval van een oranje of rood reisadvies wordt de reis kosteloos geannuleerd. Natuurlijk denken wij graag met jullie mee over een passende oplossing en kunnen we samen kijken naar een alternatieve, veilige bestemming waar jullie alsnog een fijne gezinsreis kunnen maken.</p>
+
+    <h2 id="vluchten">Vragen over vluchten en het luchtruim</h2>
+
+    <p>De vliegroute van een luchtvaartmaatschappij wordt altijd bepaald op basis van veiligheid en efficiëntie. Een luchtruim wordt gesloten wanneer overheden of luchtverkeersleiding dit niet langer veilig of verantwoord vinden. Wij houden dit nauwlettend in de gaten en informeren jullie direct als het luchtruim op jullie vluchtroute voor vertrek of tijdens de reis wordt gesloten. Hieronder beantwoorden we de meest voorkomende vragen.</p>
+
+    <h3>Hebben jullie de vlucht bij ons geboekt?</h3>
+    <p>Bij een pakketreis zijn wij als reisorganisatie, aangesloten bij de ANVR, verplicht om met een goede en passende oplossing te komen. Wij zullen dan altijd eerst proberen om een nieuwe vlucht via een alternatieve, veilige route voor jullie te regelen, zodat jullie reis toch door kan gaan. Mocht er onverhoopt geen geschikte oplossing beschikbaar zijn, dan annuleren wij de reis kosteloos. Jullie ontvangen in dat geval de volledige reissom terug.</p>
+
+    <h3>Hebben jullie de vlucht op eigen gelegenheid geboekt?</h3>
+    <p>In dit geval zijn jullie zelf verantwoordelijk voor de geboekte vluchten en jullie dienen dan zelf een alternatieve vlucht te regelen. Indien gewenst, helpen wij graag mee. Wanneer er geen passende oplossing is en jullie kunnen de reis niet maken, dan kunnen jullie de opdracht geven de reis te annuleren. De annuleringskosten worden aan jullie doorbelast.</p>
+
+    <h3>Zijn jullie op de reisbestemming en is de vlucht bij ons geboekt?</h3>
+    <p>Wanneer jullie tijdens de reis niet volgens de geplande route kunnen terugvliegen, staan we direct voor jullie klaar. We begrijpen hoe spannend zo'n situatie kan zijn, zeker wanneer je met kinderen reist. Onze reisspecialist neemt dan onmiddellijk contact op met de luchtvaartmaatschappij om een geschikt alternatief voor jullie terugreis te regelen, zodat jullie zo soepel mogelijk naar huis kunnen.</p>
+    <p>Wordt de situatie door het Calamiteitenfonds als calamiteit aangemerkt? Dan zorgen wij ervoor dat de eventuele extra kosten voor jullie worden geclaimd. Wordt de situatie niet als calamiteit aangemerkt, dan zijn de eventuele extra kosten voor rekening van de reisorganisatie.</p>
+
+    <h3>Zijn jullie op de reisbestemming en is de vlucht niet bij ons geboekt?</h3>
+    <p>Jullie zijn zelf verantwoordelijk om een oplossing te vinden. Eventuele meerprijzen of kosten aan een langer verblijf zijn voor eigen rekening. Vanzelfsprekend zijn wij bereikbaar en kunnen wij, indien gewenst, helpen met het vinden van een goed alternatief.</p>
+
+    <h2 id="brandstof">Brandstofprijzen</h2>
+
+    <p>Het kan voorkomen dat er een brandstoftoeslag wordt doorbelast vanuit de luchtvaartmaatschappij. Wij belasten deze verhogingen nooit zomaar door. Wij geven jullie altijd een keuze:</p>
+    <ul>
+      <li>Je kunt ervoor kiezen om de vliegtickets volledig te betalen tegen het tarief dat is afgesproken, zodat wij deze kunnen uitgeven;</li>
+      <li>Je kunt kiezen voor het betalen van de toeslag, waarbij tickets op een later moment worden uitgegeven.</li>
+    </ul>
+    <p>Wanneer de vliegtickets zijn uitgegeven kunnen eventuele latere verhogingen niet meer worden doorbelast door de luchtvaartmaatschappij.</p>
+
+    <h2 id="omboeken">Omboeken of annuleren</h2>
+
+    <p>Ons doel is altijd dat jullie met een fijn en veilig gevoel op reis gaan. Tegelijkertijd kunnen er in de wereld altijd situaties ontstaan die twijfel of zorgen oproepen. Dat begrijpen wij goed. Daarom horen we het graag als jullie vragen hebben of je ergens onzeker over voelen. Deel het met ons, we denken altijd met jullie mee.</p>
+
+    <p>Willen jullie de reis verplaatsen naar een andere periode of omboeken naar een andere bestemming? Wij zoeken met alle zorg en aandacht de best mogelijke opties voor jullie uit, zodat jullie reisplannen weer goed voelen.</p>
+
+    <h2 id="privacy">Privacy & cookiebeleid</h2>
+
+    <p>Bij Dimsum Reizen gebruiken we persoonsgegevens om jullie zo goed mogelijk te helpen: van het versturen van een nieuwsbrief of reisvoorstel tot het vastleggen van jullie reis bij onze reisspecialisten. We gaan zorgvuldig met deze gegevens om en vinden het belangrijk dat jullie weten wat ermee gebeurt. In onze privacy policy leggen wij uit welke gegevens wij verzamelen, waarom wij dat doen, hoe lang wij ze bewaren en wat jullie rechten zijn. Uiteraard houden wij ons aan de geldende wetgeving, zoals de AVG.</p>
+
+    <p>Wij maken daarnaast gebruik van cookies om het gebruik van onze website te verbeteren. <a href="https://www.dim-sum.nl/over-ons/privacy-beleid" target="_blank">Hier vind je alle relevante informatie</a> over de verwerking van persoonsgegevens en ons cookiebeleid.</p>
+
+    <h2>Wij zijn 24/7 bereikbaar tijdens jullie reis</h2>
+
+    <p>Ook tijdens jullie familiereis staan wij voor jullie klaar. Hebben jullie tijdens de reis behoefte aan advies of verloopt er iets niet helemaal naar wens? Aarzel dan niet en neem contact met ons op. We zijn 24/7 te bereiken voor onze reizigers en denken graag met jullie mee. En wanneer nodig zoeken we samen met jullie naar een passende oplossing!</p>
+
+  </div>
+</section>
+
+<!-- GREY FOOTER -->
+<section class="grey-footer">
+  <div class="grey-footer-inner">
+    <div class="grey-newsletter">
+      <h3>Ontvang onze nieuwsbrief</h3>
+      <p class="label">Uw email-adres:</p>
+      <input type="email" placeholder="Uw email-adres">
+      <label><input type="checkbox"> Ik ga akkoord met het gebruik van mijn e-mail adres, zodat ik de nieuwsbrief van Dimsum Reizen kan ontvangen.</label>
+      <button class="grey-btn-red">Inschrijven</button>
+    </div>
+    <div class="grey-cookies">
+      <h3>Cookies en privacy</h3>
+      <p>De website van Dimsum Reizen maakt gebruik van cookies. Deze cookies onderscheiden we in de categorieën functionele, analytische, advertentie en Social Media Cookies.</p>
+      <a href="https://www.dim-sum.nl/over-ons/cookiebeleid" target="_blank">Cookiebeleid Dimsum Reizen</a>
+      <a href="https://www.dim-sum.nl/over-ons/privacy-beleid" target="_blank">Privacy policy</a>
+    </div>
+    <div class="grey-social">
+      <h3>Social media</h3>
+      <div class="grey-social-icons">
+        <a href="https://www.facebook.com/dimsumreizen/" target="_blank" class="grey-icon-link"><img src="./images/FB.png" alt="Facebook" class="grey-icon-img"></a>
+        <a href="https://www.flickr.com/photos/dimsumreizen/albums/" target="_blank" class="grey-icon-link"><img src="./images/FLICKR.png" alt="Flickr" class="grey-icon-img"></a>
+        <a href="https://www.instagram.com/dimsumreizen" target="_blank" class="grey-icon-link"><img src="./images/INSTA.png" alt="Instagram" class="grey-icon-img"></a>
+        <a href="https://www.youtube.com/channel/UCAIsAiCnMesf09V9-vNQwxg" target="_blank" class="grey-icon-link"><img src="./images/YT.png" alt="YouTube" class="grey-icon-img"></a>
+      </div>
+    </div>
+  </div>
+  <div class="green-element"><img src="./images/GROENELEMENT.webp" alt="" class="green-element-img"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-red">
+  <div class="footer-red-inner">
+    <div>
+      <h3>Alle Dimsum bestemmingen</h3>
+      <div class="footer-destinations">
+        <div><a href="https://www.dim-sum.nl/armenie" target="_blank">Armenië</a><a href="https://www.dim-sum.nl/azerbeidzjan" target="_blank">Azerbeidzjan</a><a href="https://www.dim-sum.nl/bangladesh" target="_blank">Bangladesh</a><a href="https://www.dim-sum.nl/bhutan" target="_blank">Bhutan</a><a href="cambodja.html">Cambodja</a><a href="https://www.dim-sum.nl/centraal-azie" target="_blank">Centraal Azië</a><a href="china.html">China</a><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="https://www.dim-sum.nl/filipijnen" target="_blank">Filipijnen</a><a href="georgie.html">Georgië</a><a href="india.html">India</a><a href="indonesie.html">Indonesië</a><a href="https://www.dim-sum.nl/iran" target="_blank">Iran</a></div>
+        <div><a href="japan.html">Japan</a><a href="jordanie.html">Jordanië</a><a href="https://www.dim-sum.nl/kazachstan" target="_blank">Kazachstan</a><a href="https://www.dim-sum.nl/kirgizstan" target="_blank">Kirgizstan</a><a href="https://www.dim-sum.nl/ladakh" target="_blank">Ladakh</a><a href="https://www.dim-sum.nl/laos" target="_blank">Laos</a><a href="https://www.dim-sum.nl/libanon" target="_blank">Libanon</a><a href="maleisie.html">Maleisië</a><a href="https://www.dim-sum.nl/midden-oosten" target="_blank">Midden-Oosten</a><a href="https://www.dim-sum.nl/mongolie" target="_blank">Mongolië</a><a href="https://www.dim-sum.nl/myanmar" target="_blank">Myanmar</a><a href="https://www.dim-sum.nl/nepal" target="_blank">Nepal</a><a href="https://www.dim-sum.nl/oezbekistan" target="_blank">Oezbekistan</a><a href="oman.html">Oman</a></div>
+        <div><a href="https://www.dim-sum.nl/pakistan" target="_blank">Pakistan</a><a href="https://www.dim-sum.nl/papoea" target="_blank">Papoea</a><a href="https://www.dim-sum.nl/nieuw-guinea" target="_blank">Nieuw Guinea</a><a href="https://www.dim-sum.nl/saoedi-arabie" target="_blank">Saoedi-Arabië</a><a href="srilanka.html">Sri Lanka</a><a href="https://www.dim-sum.nl/tadzjikistan" target="_blank">Tadzjikistan</a><a href="taiwan.html">Taiwan</a><a href="thailand.html">Thailand</a><a href="https://www.dim-sum.nl/tibet" target="_blank">Tibet</a><a href="turkije.html">Turkije</a><a href="https://www.dim-sum.nl/turkmenistan" target="_blank">Turkmenistan</a><a href="vietnam.html">Vietnam</a><a href="zuidkorea.html">Zuid-Korea</a></div>
+      </div>
+    </div>
+    <div>
+      <h3>Certificeringen</h3>
+      <div class="footer-certs">
+        <div class="footer-cert"><img src="./images/SGR.png" alt="SGR"></div>
+        <div class="footer-cert"><img src="./images/SGRZ.jpg" alt="SGRZ"></div>
+        <div class="footer-cert"><img src="./images/ANVR.webp" alt="ANVR"></div>
+        <div class="footer-cert"><img src="./images/CALAMITEITENFONDS.png" alt="Calamiteitenfonds"></div>
+        <div class="footer-cert"><img src="./images/TREESFORALL.webp" alt="Trees for All"></div>
+        <div class="footer-cert"><img src="./images/DEMAATWERK.png" alt="De Maatwerk Specialisten"></div>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p><strong>Dimsum Reizen</strong></p>
+      <p>Minrebroederstraat 5</p>
+      <p>3512 GS Utrecht</p>
+      <p>The Netherlands</p>
+      <div class="email">✉ info@dim-sum.nl</div>
+      <a href="tel:+31302300847" class="footer-phone">📞 +31 (0)30 - 2300847</a>
+      <div class="footer-social-row">
+        <div class="footer-social-circle">f</div>
+        <div class="footer-social-circle">✉</div>
+        <div class="footer-social-circle">▶</div>
+        <div class="footer-social-circle">P</div>
+        <div class="footer-social-circle">X</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© Dimsum Reizen - Privacy policy</div>
+</footer>
+
+<script>
+function positionPhoneBtn(){
+  const wrap=document.querySelector('.nav-cta-wrap'),btn=document.getElementById('nav-phone-btn');
+  if(!wrap||!btn)return;
+  const r=wrap.getBoundingClientRect();
+  btn.style.left=(Math.min(r.right,window.innerWidth-40)-btn.offsetWidth)+'px';
+  btn.style.opacity='1';
+}
+window.addEventListener('resize',positionPhoneBtn);
+document.addEventListener('DOMContentLoaded',positionPhoneBtn);
+</script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimsum Family — Ons Reisplan</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C8321E;--dark-red:#A52714;--cream:#F5F0EB;--dark:#635E5A;--muted:#6B6560;--light-muted:#8A8580;--border:#E8E3DE}
+body{font-family:'Montserrat',sans-serif;color:var(--dark);background:var(--cream);overflow-x:hidden;font-size:13px}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;padding:0 40px;height:36px;background:white;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nav-logo{flex-shrink:0;display:flex;align-items:center;position:relative;z-index:101}
+.nav-logo-img{height:80px;width:auto;border-radius:0 0 10px 10px;position:relative;top:20px}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-link{font-size:12px;font-weight:600;color:var(--dark);cursor:pointer;padding:0 14px;transition:all .2s;background:none;border:none;font-family:inherit;height:36px;display:flex;align-items:center}
+.nav-link:hover{background:var(--red);color:white !important}
+.nav-link:hover .arrow{color:white}
+.nav-link .arrow{font-size:10px;margin-left:3px}
+.nav-dropdown-wrap{position:relative;height:36px;display:flex;align-items:center}
+.nav-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:white;border-radius:0;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:28px 30px 20px;min-width:480px;margin-top:0;z-index:200;display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.nav-dropdown-wrap:hover .nav-dropdown{opacity:1;visibility:visible;pointer-events:auto}
+.nav-dropdown-col{flex:1;display:flex;flex-direction:column;align-self:flex-start}
+.nav-dropdown-col h4{font-weight:800;font-size:12px;margin-bottom:6px;color:var(--dark);line-height:1}
+.nav-dropdown-col a{display:block;font-size:11px;color:var(--muted);padding:3px 0;transition:color .2s;font-weight:400}
+.nav-dropdown-col a:hover{color:var(--red);background:none}
+.nav-dropdown-divider{width:1px;background:var(--border);margin:0 28px}
+
+
+.nav-cta{background:var(--red);color:white;border:none;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;transition:background .2s}
+.nav-cta:hover{background:var(--dark-red)}
+.nav-cta-wrap{position:relative}
+.nav-phone-btn{position:fixed;top:36px;background:#4A8FD4;color:white;border:none;padding:9px 20px;border-radius:0 0 8px 8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;text-decoration:none;transition:background .2s;z-index:99;opacity:0}
+.nav-phone-btn:hover{background:#3a7bbf}
+.nav-phone-btn svg{width:14px;height:14px;fill:white;flex-shrink:0}
+
+/* PAGE HEADER */
+.page-header{position:relative;height:280px;overflow:hidden;margin-top:36px}
+.page-header-bg{position:absolute;inset:0;background:url('./images/HEADERONSREISPLAN.png') center 40%/cover no-repeat}
+.page-header-bg::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.page-header-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px}
+.page-header h1{font-weight:900;font-size:clamp(24px,3vw,38px);color:white;margin-bottom:12px;text-shadow:0 2px 12px rgba(0,0,0,.5),0 1px 4px rgba(0,0,0,.4)}
+.page-header p{font-size:14px;color:rgba(255,255,255,.9);max-width:520px;line-height:1.7;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+
+/* MAIN LAYOUT */
+.main-layout{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1400px;margin:0 auto;padding:50px 40px 80px;align-items:start;gap:60px}
+
+/* OPGESLAGEN */
+.saved-section h2{font-weight:900;font-size:20px;margin-bottom:8px;color:var(--dark)}
+.saved-section .sub{font-size:13px;color:var(--muted);margin-bottom:28px}
+.saved-empty{background:white;border:2px dashed var(--border);padding:40px;text-align:center;border-radius:4px}
+.saved-empty p{font-size:13px;color:var(--muted);margin-bottom:16px}
+.saved-grid{display:flex;flex-direction:column;gap:16px}
+.saved-card{background:white;box-shadow:2px 3px 10px rgba(0,0,0,.07);overflow:hidden;position:relative;display:flex}
+.saved-card-img{width:120px;min-width:120px;background:#C4B8A8 center/cover no-repeat}
+.saved-card-body{padding:16px;flex:1}
+.saved-card-type{font-size:9px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.saved-card-title{font-weight:800;font-size:13px;color:var(--dark);line-height:1.4;margin-bottom:4px}
+.saved-card-land{font-size:10px;color:var(--muted)}
+.saved-card-remove{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.9);border:none;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s}
+.saved-card-remove:hover{background:var(--red);color:white}
+.form-intro h2{font-weight:900;font-size:22px;margin-bottom:16px;color:var(--dark)}
+.form-intro p{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.form-intro .benefits-list{list-style:none;margin-bottom:24px}
+.form-intro .benefits-list li{font-size:13px;color:var(--dark);padding:6px 0;display:flex;align-items:center;gap:10px}
+.form-intro .benefits-list li .check{width:18px;height:18px;min-width:18px;background:var(--red);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:700;line-height:1}
+.form-card{background:white;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.form-card h2{font-weight:900;font-size:18px;margin-bottom:6px;color:var(--dark)}
+.form-card .form-sub{font-size:12px;color:var(--muted);margin-bottom:28px;line-height:1.6}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:11px;font-weight:700;color:var(--dark);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 14px;border:1.5px solid var(--border);font-family:inherit;font-size:12px;background:white;outline:none;transition:border-color .2s;border-radius:0;color:var(--dark)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--red)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-check{display:flex;align-items:flex-start;gap:10px;margin-bottom:24px}
+.form-check input{width:16px;height:16px;margin-top:2px;flex-shrink:0;accent-color:var(--red)}
+.form-check label{font-size:11px;color:var(--muted);line-height:1.6;cursor:pointer}
+.form-check a{color:var(--red);font-weight:600}
+.btn-submit{width:100%;background:var(--red);color:white;border:none;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s;border-radius:0}
+.btn-submit:hover{background:var(--dark-red)}
+
+/* GREY FOOTER */
+.grey-footer{background:#E8E3DE;padding:50px 60px;position:relative;overflow:hidden}
+.grey-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px}
+.grey-footer h3{font-weight:800;font-size:13px;margin-bottom:10px;color:var(--dark)}
+.grey-newsletter .label{font-size:11px;color:var(--dark);margin-bottom:6px}
+.grey-newsletter input[type="email"]{width:100%;padding:10px 14px;border:1px solid #ccc;font-family:inherit;font-size:11px;margin-bottom:10px;background:white;outline:none}
+.grey-newsletter label{font-size:10px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;cursor:pointer;line-height:1.5}
+.grey-newsletter input[type="checkbox"]{width:14px;height:14px;margin-top:2px;flex-shrink:0}
+.grey-btn-red{background:var(--red);color:white;border:none;padding:10px 24px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+.grey-btn-red:hover{background:var(--dark-red)}
+.grey-cookies p{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.grey-cookies a{color:var(--red);font-weight:700;font-size:11px;display:block;margin-bottom:4px}
+.grey-social-icons{display:flex;gap:8px;margin-top:4px}
+.grey-icon-link{display:block;width:32px;height:32px;border-radius:6px;overflow:hidden;transition:opacity .2s}
+.grey-icon-link:hover{opacity:.8}
+.grey-icon-img{width:100%;height:100%;object-fit:cover}
+.green-element{position:absolute;bottom:0;right:0;width:200px;height:200px;pointer-events:none}
+.green-element-img{width:100%;height:100%;object-fit:contain;object-position:bottom right}
+
+/* FOOTER */
+.footer-red{background:var(--red);color:white;padding:60px 60px 20px}
+.footer-red-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
+.footer-red h3{font-weight:800;font-size:13px;margin-bottom:14px;color:white}
+.footer-destinations{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 32px}
+.footer-destinations a{display:block;font-size:11px;color:rgba(255,255,255,.8);padding:4px 0;transition:color .2s}
+.footer-destinations a:hover{color:white}
+.footer-certs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.footer-cert{background:white;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;width:60px;height:60px}
+.footer-cert img{max-width:100%;max-height:100%;object-fit:contain}
+.footer-contact p{font-size:11px;color:rgba(255,255,255,.9);line-height:1.7;margin-bottom:4px}
+.footer-contact .email{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:white}
+.footer-phone{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 18px;border:2px solid white;border-radius:30px;color:white;font-size:11px;font-weight:600;cursor:pointer;transition:background .2s}
+.footer-phone:hover{background:rgba(255,255,255,.1)}
+.footer-social-row{display:flex;gap:10px;margin-top:20px}
+.footer-social-circle{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
+.footer-social-circle:hover{background:rgba(255,255,255,.25)}
+.footer-bottom{max-width:1200px;margin:40px auto 0;padding:20px 0;border-top:1px solid rgba(255,255,255,.2);text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="index.html"><img src="./images/DIMSUMFAMILYLOGO.png" alt="Dimsum Family" class="nav-logo-img"></a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <a href="bestemmingen.html" class="nav-link">Bestemmingen <span class="arrow">▾</span></a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown-col"><h4>Azië</h4><a href="cambodja.html">Cambodja</a><a href="china.html">China</a><a href="georgie.html">Georgië</a><a href="india.html">India</a><a href="indonesie.html">Indonesië</a><a href="japan.html">Japan</a><a href="maleisie.html">Maleisië</a></div>
+        <div class="nav-dropdown-col"><h4 style="visibility:hidden">Azië</h4><a href="srilanka.html">Sri Lanka</a><a href="taiwan.html">Taiwan</a><a href="thailand.html">Thailand</a><a href="turkije.html">Turkije</a><a href="vietnam.html">Vietnam</a><a href="zuidkorea.html">Zuid-Korea</a></div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col"><h4>Midden-Oosten</h4><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="jordanie.html">Jordanië</a><a href="oman.html">Oman</a></div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap">
+      <a href="inspiratie.html" class="nav-link">Inspiratie <span class="arrow">▾</span></a>
+      <div class="nav-dropdown" style="min-width:420px;padding:20px 24px 16px">
+        <div class="nav-dropdown-col">
+          <h4>Inspiratie</h4>
+          <a href="reiswijzer.html">Dimsum Reiswijzer</a><a href="inspiratie.html#reisblogs">Reisblogs</a>
+          <a href="inspiratie.html#schoolvakanties">Schoolvakanties</a>
+          <a href="inspiratie.html#ervaringen">Ervaringen van onze reizigers</a>
+          <a href="inspiratie.html#inspiratiedagen">Inspiratiedagen en beurzen</a>
+        </div>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-col">
+          <h4>Leeftijden</h4>
+          <a href="leeftijden.html#4-11">4-11 jaar</a>
+          <a href="leeftijden.html#12plus">12+ jaar</a>
+          <a href="leeftijden.html#alle">Alle leeftijden</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-dropdown-wrap"><a href="#" class="nav-link">Over Dimsum <span class="arrow">▾</span></a><div class="nav-dropdown" style="min-width:220px;padding:20px 24px 16px"><div class="nav-dropdown-col"><a href="wie-zijn-wij.html">Wie zijn wij</a><a href="werkwijze.html">Onze werkwijze</a><a href="duurzaam-reizen.html">Duurzaam reizen</a><a href="zeker-op-reis.html">Zeker op reis</a></div></div></div>
+    <a href="contact.html" class="nav-link">Contact</a><div class="nav-cta-wrap">
+      <button class="nav-cta" onclick="window.location='reisplan.html'">Ons Reisplan</button>
+    </div>
+    <a href="tel:+31302300847" class="nav-phone-btn" id="nav-phone-btn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      +31 (0)30 – 2300847
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-content">
+    <h1>Ons Reisplan</h1>
+    <p>Vraag vrijblijvend een reisvoorstel aan. Onze specialisten nemen contact met je op om jouw perfecte familiereis samen te stellen.</p>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- LINKS: OPGESLAGEN REIZEN -->
+  <div class="saved-section">
+    <h2>Jouw opgeslagen reizen</h2>
+    <p class="sub">De reizen en activiteiten die je hebt bewaard met het koffer-icoontje.</p>
+    <div id="saved-empty" class="saved-empty" style="display:none">
+      <p>Je hebt nog geen reizen opgeslagen. Klik op het koffer-icoontje op een reis of activiteit om deze hier te bewaren.</p>
+      <a href="bestemmingen.html" class="nav-cta" style="display:inline-flex">Bekijk bestemmingen</a>
+    </div>
+    <div class="saved-grid" id="saved-grid"></div>
+  </div>
+
+  <!-- RECHTS: FORM -->
+  <div>
+    <div class="form-intro" style="margin-bottom:32px">
+      <h2 style="font-weight:900;font-size:22px;margin-bottom:16px;color:var(--dark)">Vraag hier een vrijblijvend reisvoorstel aan</h2>
+      <p style="font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:16px">Vul het formulier in en wij gaan aan de slag. We nemen contact met je op om jouw reiswensen op te nemen zodat we snel tot een vrijblijvende offerte kunnen komen.</p>
+      <ul class="benefits-list">
+        <li><span class="check">✓</span> Onze specialisten begeleiden het hele proces</li>
+        <li><span class="check">✓</span> Van aanvraag tot thuiskomst</li>
+        <li><span class="check">✓</span> 100% op maat, geen standaard pakketreizen</li>
+        <li><span class="check">✓</span> Volledig vrijblijvend</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <h2>Reisvoorstel aanvragen</h2>
+      <p class="form-sub">Wij nemen binnen 2 werkdagen contact met je op.</p>
+
+      <div class="form-group">
+        <label>Mijn naam</label>
+        <input type="text" placeholder="Voor- en achternaam">
+      </div>
+
+      <div class="form-group">
+        <label>Gewenste bestemming(en)</label>
+        <input type="text" id="bestemming-field" placeholder="bijv. Cambodja, China">
+      </div>
+
+      <div class="form-group">
+        <label>Omschrijving van uw reiswensen</label>
+        <textarea id="wensen-field" placeholder="Vertel ons over jullie ideale familiereis..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Gewenste vertrekdatum</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Reisduur (weken)</label>
+          <select>
+            <option>1-2 weken</option>
+            <option>2-3 weken</option>
+            <option selected>3-4 weken</option>
+            <option>4+ weken</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Aantal volwassenen</label>
+          <input type="number" min="1" placeholder="bijv. 2">
+        </div>
+        <div class="form-group">
+          <label>Aantal kinderen</label>
+          <input type="number" min="0" placeholder="bijv. 2">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Leeftijd(en) van de kinderen</label>
+        <input type="text" placeholder="bijv. 6, 9, 12 jaar">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>E-mailadres</label>
+          <input type="email" placeholder="uw@email.nl">
+        </div>
+        <div class="form-group">
+          <label>Telefoonnummer</label>
+          <input type="tel" placeholder="+31 6 ...">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Wanneer kunnen wij u bellen?</label>
+        <input type="text" placeholder="bijv. doordeweeks na 17:00">
+      </div>
+
+      <div class="form-check">
+        <input type="checkbox" id="privacy">
+        <label for="privacy">Ik ga akkoord met de <a href="https://www.dim-sum.nl/over-ons/privacy-beleid" target="_blank">Privacy policy</a> van Dimsum Reizen</label>
+      </div>
+
+      <button class="btn-submit">Verstuur aanvraag</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- GREY FOOTER -->
+<section class="grey-footer">
+  <div class="grey-footer-inner">
+    <div class="grey-newsletter">
+      <h3>Ontvang onze nieuwsbrief</h3>
+      <p class="label">Uw email-adres:</p>
+      <input type="email" placeholder="Uw email-adres">
+      <label><input type="checkbox"> Ik ga akkoord met het gebruik van mijn e-mail adres, zodat ik de nieuwsbrief van Dimsum Reizen kan ontvangen.</label>
+      <button class="grey-btn-red">Inschrijven</button>
+    </div>
+    <div class="grey-cookies">
+      <h3>Cookies en privacy</h3>
+      <p>De website van Dimsum Reizen maakt gebruik van cookies. Deze cookies onderscheiden we in de categorieën functionele, analytische, advertentie en Social Media Cookies.</p>
+      <a href="https://www.dim-sum.nl/over-ons/cookiebeleid" target="_blank">Cookiebeleid Dimsum Reizen</a>
+      <a href="https://www.dim-sum.nl/over-ons/privacy-beleid" target="_blank">Privacy policy</a>
+    </div>
+    <div class="grey-social">
+      <h3>Social media</h3>
+      <div class="grey-social-icons">
+        <a href="https://www.facebook.com/dimsumreizen/" target="_blank" class="grey-icon-link"><img src="./images/FB.png" alt="Facebook" class="grey-icon-img"></a>
+        <a href="https://www.flickr.com/photos/dimsumreizen/albums/" target="_blank" class="grey-icon-link"><img src="./images/FLICKR.png" alt="Flickr" class="grey-icon-img"></a>
+        <a href="https://www.instagram.com/dimsumreizen" target="_blank" class="grey-icon-link"><img src="./images/INSTA.png" alt="Instagram" class="grey-icon-img"></a>
+        <a href="https://www.youtube.com/channel/UCAIsAiCnMesf09V9-vNQwxg" target="_blank" class="grey-icon-link"><img src="./images/YT.png" alt="YouTube" class="grey-icon-img"></a>
+      </div>
+    </div>
+  </div>
+  <div class="green-element"><img src="./images/GROENELEMENT.webp" alt="" class="green-element-img"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-red">
+  <div class="footer-red-inner">
+    <div>
+      <h3>Alle Dimsum bestemmingen</h3>
+      <div class="footer-destinations">
+        <div><a href="https://www.dim-sum.nl/armenie" target="_blank">Armenië</a><a href="https://www.dim-sum.nl/azerbeidzjan" target="_blank">Azerbeidzjan</a><a href="https://www.dim-sum.nl/bangladesh" target="_blank">Bangladesh</a><a href="https://www.dim-sum.nl/bhutan" target="_blank">Bhutan</a><a href="cambodja.html">Cambodja</a><a href="https://www.dim-sum.nl/centraal-azie" target="_blank">Centraal Azië</a><a href="china.html">China</a><a href="egypte.html">Egypte</a><a href="emiraten.html">Emiraten</a><a href="https://www.dim-sum.nl/filipijnen" target="_blank">Filipijnen</a><a href="https://www.dim-sum.nl/georgie" target="_blank">Georgië</a><a href="india.html">India</a><a href="https://www.dim-sum.nl/indonesie" target="_blank">Indonesië</a><a href="https://www.dim-sum.nl/iran" target="_blank">Iran</a></div>
+        <div><a href="https://www.dim-sum.nl/japan" target="_blank">Japan</a><a href="jordanie.html">Jordanië</a><a href="https://www.dim-sum.nl/kazachstan" target="_blank">Kazachstan</a><a href="https://www.dim-sum.nl/kirgizstan" target="_blank">Kirgizstan</a><a href="https://www.dim-sum.nl/ladakh" target="_blank">Ladakh</a><a href="https://www.dim-sum.nl/laos" target="_blank">Laos</a><a href="https://www.dim-sum.nl/libanon" target="_blank">Libanon</a><a href="maleisie.html">Maleisië</a><a href="https://www.dim-sum.nl/midden-oosten" target="_blank">Midden-Oosten</a><a href="https://www.dim-sum.nl/mongolie" target="_blank">Mongolië</a><a href="https://www.dim-sum.nl/myanmar" target="_blank">Myanmar</a><a href="https://www.dim-sum.nl/nepal" target="_blank">Nepal</a><a href="https://www.dim-sum.nl/oezbekistan" target="_blank">Oezbekistan</a><a href="oman.html">Oman</a></div>
+        <div><a href="https://www.dim-sum.nl/pakistan" target="_blank">Pakistan</a><a href="https://www.dim-sum.nl/papoea" target="_blank">Papoea</a><a href="https://www.dim-sum.nl/nieuw-guinea" target="_blank">Nieuw Guinea</a><a href="https://www.dim-sum.nl/saoedi-arabie" target="_blank">Saoedi-Arabië</a><a href="srilanka.html">Sri Lanka</a><a href="https://www.dim-sum.nl/tadzjikistan" target="_blank">Tadzjikistan</a><a href="taiwan.html">Taiwan</a><a href="thailand.html">Thailand</a><a href="https://www.dim-sum.nl/tibet" target="_blank">Tibet</a><a href="turkije.html">Turkije</a><a href="https://www.dim-sum.nl/turkmenistan" target="_blank">Turkmenistan</a><a href="vietnam.html">Vietnam</a><a href="zuidkorea.html">Zuid-Korea</a></div>
+      </div>
+    </div>
+    <div>
+      <h3>Certificeringen</h3>
+      <div class="footer-certs">
+        <div class="footer-cert"><img src="./images/SGR.png" alt="SGR"></div>
+        <div class="footer-cert"><img src="./images/SGRZ.jpg" alt="SGRZ"></div>
+        <div class="footer-cert"><img src="./images/ANVR.webp" alt="ANVR"></div>
+        <div class="footer-cert"><img src="./images/CALAMITEITENFONDS.png" alt="Calamiteitenfonds"></div>
+        <div class="footer-cert"><img src="./images/TREESFORALL.webp" alt="Trees for All"></div>
+        <div class="footer-cert"><img src="./images/DEMAATWERK.png" alt="De Maatwerk Specialisten"></div>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p><strong>Dimsum Reizen</strong></p>
+      <p>Minrebroederstraat 5</p>
+      <p>3512 GS Utrecht</p>
+      <p>The Netherlands</p>
+      <div class="email">✉ info@dim-sum.nl</div>
+      <a href="#" class="footer-phone">📞 +31 (0)30 - 2300847</a>
+      <div class="footer-social-row">
+        <div class="footer-social-circle">f</div>
+        <div class="footer-social-circle">✉</div>
+        <div class="footer-social-circle">▶</div>
+        <div class="footer-social-circle">P</div>
+        <div class="footer-social-circle">X</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© Dimsum Reizen - Privacy policy</div>
+</footer>
+
+<script>
+let savedItems = [];
+
+function loadSaved() {
+  try { return JSON.parse(sessionStorage.getItem('dimsum_saved') || '[]'); } catch(e) { return []; }
+}
+
+function saveSaved(items) {
+  try { sessionStorage.setItem('dimsum_saved', JSON.stringify(items)); } catch(e) {}
+}
+
+function removeItem(index) {
+  let items = loadSaved();
+  items.splice(index, 1);
+  saveSaved(items);
+  renderSaved();
+}
+
+function openSaved(url) {
+  if (url && url !== '#') window.open(url, '_blank');
+}
+
+function renderSaved() {
+  const grid = document.getElementById('saved-grid');
+  const empty = document.getElementById('saved-empty');
+  const items = loadSaved();
+
+  if (!items.length) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+
+  empty.style.display = 'none';
+
+  // Prefill bestemming field
+  const landen = [...new Set(items.map(i => i.land))];
+  const bestemmingField = document.getElementById('bestemming-field');
+  if (bestemmingField && !bestemmingField.value) {
+    bestemmingField.value = landen.join(', ');
+  }
+
+  // Prefill wensen field
+  const wensenField = document.getElementById('wensen-field');
+  if (wensenField && !wensenField.value) {
+    const reizen = items.filter(i => i.type === 'Familiereis').map(i => i.title);
+    if (reizen.length) {
+      wensenField.value = 'Ik heb interesse in: ' + reizen.join(', ');
+    }
+  }
+
+  grid.innerHTML = items.map(item => `
+    <div class="saved-card">
+      <div class="saved-card-img" style="background-image:url('${item.img}')"></div>
+      <button class="saved-card-remove" onclick="removeItem('${item.title.replace(/'/g, "\\'")}')" title="Verwijderen">✕</button>
+      <div class="saved-card-body">
+        <div class="saved-card-type">${item.type}</div>
+        <div class="saved-card-title">${item.title}</div>
+        <div class="saved-card-land">${item.land}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderSaved();
+  positionPhoneBtn();
+});
+
+function positionPhoneBtn() {
+  const wrap = document.querySelector('.nav-cta-wrap');
+  const btn = document.getElementById('nav-phone-btn');
+  if (!wrap || !btn) return;
+  const r = wrap.getBoundingClientRect();
+  const btnWidth = btn.offsetWidth;
+  const rightEdge = Math.min(r.right, window.innerWidth - 40);
+  btn.style.left = (rightEdge - btnWidth) + 'px';
+  btn.style.opacity = '1';
+}
+window.addEventListener('resize', positionPhoneBtn);
+</script>
+</body>
+</html>
